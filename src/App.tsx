@@ -383,7 +383,7 @@ function App() {
                             href="/games/game1/index.html"
                             target="_blank"
                             rel="noreferrer"
-                            aria-label="Apri il gioco principale Lumera in una nuova scheda"
+                            aria-label="Apri il gioco principale Lumylla in una nuova scheda"
                         >
                             <Play size={20} fill="currentColor" />
                             Gioca ora

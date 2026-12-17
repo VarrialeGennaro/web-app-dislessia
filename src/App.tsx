@@ -784,12 +784,15 @@ function App() {
                                 Un posto dove sentirsi capaci
                             </h2>
                             <p>
-                                Siamo un gruppo di persone che ama inventare
-                                giochi semplici, accoglienti e pieni di
-                                fantasia. Questo spazio nasce per accompagnare
-                                ogni ragazzo nella scoperta delle parole, con
-                                strumenti che rispettano tempi e modi diversi di
-                                imparare.
+                                Siamo un gruppo di programmatori che ama
+                                inventare giochi semplici, accoglienti e pieni
+                                di fantasia. Questo spazio nasce per
+                                accompagnare ogni ragazzo nella scoperta delle
+                                parole, con strumenti che rispettano tempi e
+                                modi diversi di imparare. 
+                                <br />
+                                Se vuoi sapere chi
+                                siamo, ecco qui i nostri contatti su Linkedin:
                             </p>
                             <a href="#chi-siamo" className="text-link">
                                 Scopri di più <ArrowRight size={17} />

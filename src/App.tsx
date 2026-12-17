@@ -406,7 +406,7 @@ function App() {
                         <div className="hero-image-window">
                             <img
                                 src="/media-generation-concept-landing-pyro-chiara-0-d2fce168-3578-4db7-96e6-3e2cd88dfc25.webp"
-                                alt="Il mondo di Lumera, con il simpatico polpo esploratore del gioco principale"
+                                alt="Il mondo di Lumylla, con il simpatico polpo esploratore del gioco principale"
                             />
                         </div>
                         <div className="hero-art-caption">

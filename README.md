@@ -10,7 +10,7 @@ Il progetto usa Vite e React. Per mantenere il codice semplice da aggiornare, la
 - `src/index.css`: contiene palette, layout responsive, animazioni leggere, stati hover e regole di accessibilità visiva.
 - `src/App.tsx`: contiene i testi, le sezioni della pagina, l’elenco dei giochi, i controlli di accessibilità, Pyro e il lettore vocale.
 - `public/media-generation-concept-landing-pyro-chiara-0-d2fce168-3578-4db7-96e6-3e2cd88dfc25.webp`: immagine concept usata nella sezione principale.
-- `public/games/game1/`: cartella del gioco principale “Lumera”, separata in `index.html`, `style.css` e `app.js`.
+- `public/games/game1/index.html`: gioco principale “Il Regno di Lumylla”, distribuito come pagina autonoma per essere semplice da pubblicare e aprire anche direttamente.
 
 La struttura segue il formato React/Vite del progetto. `src/App.tsx` e `src/index.css` svolgono quindi il ruolo che avrebbero `script.js` e `style.css` in una pagina HTML statica, evitando di duplicare il codice o lasciare file inutilizzati.
 
@@ -22,7 +22,7 @@ La struttura segue il formato React/Vite del progetto. `src/App.tsx` e `src/inde
 4. Usa `available: true` per mostrare “Gioca ora” oppure `available: false` per mostrare “In arrivo”.
 5. Sostituisci l’hash di `href` con il percorso della pagina del gioco quando quella pagina sarà pronta. I link hanno già `target="_blank"`, quindi si apriranno in una nuova scheda. Il gioco principale già collegato usa il percorso `/games/game1/index.html`.
 
-Il gioco principale è già collegato al pulsante “Gioca ora” della hero e si trova in `public/games/game1/index.html`. Per aggiungere altri giochi, crea una nuova cartella dentro `public/games/` con gli stessi tre file (`index.html`, `style.css`, `app.js`) e poi usa il relativo percorso nell’elenco `games`.
+Il gioco principale è già collegato al pulsante “Gioca ora” della hero e si trova in `public/games/game1/index.html`. Per aggiungere altri giochi, crea una nuova cartella dentro `public/games/`, inserisci la relativa pagina e usa il suo percorso nell’elenco `games`.
 
 Le icone disponibili arrivano da `lucide-react` e possono essere sostituite con un’altra icona già importata o aggiunta all’inizio di `src/App.tsx`.
 

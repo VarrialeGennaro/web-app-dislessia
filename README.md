@@ -22,7 +22,12 @@ La struttura segue il formato React/Vite del progetto. `src/App.tsx` e `src/inde
 4. Usa `available: true` per mostrare “Gioca ora” oppure `available: false` per mostrare “In arrivo”.
 5. Sostituisci l’hash di `href` con il percorso della pagina del gioco quando quella pagina sarà pronta. I link hanno già `target="_blank"`, quindi si apriranno in una nuova scheda. Il gioco principale già collegato usa il percorso `/games/game1/index.html`.
 
+<<<<<<< HEAD
 Il gioco principale è già collegato al pulsante “Gioca ora” della hero e si trova in `public/games/game1/index.html`. Per aggiungere altri giochi, crea una nuova cartella dentro `public/games/`, inserisci la relativa pagina e usa il suo percorso nell’elenco `games`.
+=======
+Il gioco principale è già collegato al pulsante “Gioca ora” della hero e si trova in `public/games/game1/index.html`. Per aggiungere altri giochi, crea una nuova cartella dentro `public/games/` con gli stessi tre file (`index.html`, `style.css`, `app.js`) e poi usa il relativo percorso nell’elenco `games`.
+
+> > > > > > > cc15ea789914a06ebdd7a5f86b47e956002e625b
 
 Le icone disponibili arrivano da `lucide-react` e possono essere sostituite con un’altra icona già importata o aggiunta all’inizio di `src/App.tsx`.
 

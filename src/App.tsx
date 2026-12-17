@@ -257,8 +257,8 @@ function App() {
               <BookOpen size={27} strokeWidth={2.6} />
             </span>
             <span className="brand-copy">
-              <strong>Parole</strong>
-              <strong>in gioco</strong>
+              <strong>Il Regno</strong>
+              <strong>di Lumilla</strong>
             </span>
           </a>
 

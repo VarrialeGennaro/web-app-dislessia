@@ -58,3 +58,4 @@ Le quattro alternative di sfondo e i due colori del testo sono definite nelle co
 - Supporto a tastiera, link per saltare al contenuto e rispetto della preferenza di movimento ridotto.
 
 Se il dispositivo non dispone di una voce italiana, il lettore vocale usa la voce predefinita del browser mantenendo la lingua italiana impostata.
+

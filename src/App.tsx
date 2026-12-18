@@ -113,21 +113,21 @@ const games: Game[] = [
         number: "05",
         title: "Rime tra le bolle",
         description: "Gioca con i suoni e trova le parole che fanno rima.",
-        label: "In arrivo",
-        href: "#giochi-in-arrivo",
+        label: "Gioca ora",
+        href: "/games/05/index.html",
         icon: Music2,
         accent: "blue",
-        available: false,
+        available: true,
     },
     {
         number: "06",
         title: "Coppie di parole",
         description: "Gira le carte e abbina le parole che vanno insieme.",
-        label: "In arrivo",
-        href: "#giochi-in-arrivo",
+        label: "Gioca ora",
+        href: "/games/06/index.html",
         icon: Copy,
         accent: "green",
-        available: false,
+        available: true,
     },
 ];
 
@@ -381,13 +381,10 @@ function App() {
                         <a
                             className="primary-button"
                             href="/games/game1/index.html"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="Apri il gioco principale Lumylla in una nuova scheda"
+                            aria-label="Apri il gioco principale Lumylla"
                         >
                             <Play size={20} fill="currentColor" />
                             Gioca ora
-                            <ArrowRight size={18} />
                         </a>
                         <div className="hero-note">
                             <Heart size={16} fill="currentColor" /> Nessun
@@ -669,8 +666,6 @@ function App() {
                                 <a
                                     className={`game-card reveal accent-${game.accent} ${!game.available ? "is-coming" : ""}`}
                                     href={game.href}
-                                    target="_blank"
-                                    rel="noreferrer"
                                     key={game.number}
                                     style={
                                         {
@@ -705,7 +700,6 @@ function App() {
                                             )}{" "}
                                             {game.label}
                                         </span>
-                                        <ArrowUpRight size={19} />
                                     </div>
                                 </a>
                             );

@@ -73,7 +73,7 @@ const games: Game[] = [
         description:
             "Unisci le sillabe e crea parole nuove, un pezzetto alla volta.",
         label: "Gioca ora",
-        href: "#costruisci-la-parola",
+        href: "/games/costruisci_la_parola/Costruisci_la_parola.html",
         icon: Puzzle,
         accent: "blue",
         available: true,

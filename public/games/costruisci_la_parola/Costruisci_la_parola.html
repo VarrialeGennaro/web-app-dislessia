@@ -170,6 +170,13 @@
       color: var(--ink);
     }
 
+    @media (min-width: 640px) {
+      #lypoStage {
+        width: 12rem;
+        height: 8rem;
+      }
+    }
+
     .header-title {
       color: var(--deep-blue);
       text-shadow: none;
@@ -244,8 +251,8 @@
     }
 
     .letter-tile {
-      width: clamp(54px, 14vw, 82px);
-      height: clamp(58px, 14.5vw, 86px);
+      width: clamp(54px, 14vw, 74px);
+      height: clamp(58px, 14.5vw, 76px);
       border-radius: 18px;
       border: 3px solid #0e2238;
       background: linear-gradient(180deg, #27538C 0%, #1B3B66 100%);
@@ -444,10 +451,10 @@
     @keyframes kLap{to{transform:translateY(9px)}}
   
     /* ===== Sillabe ===== */
-    .syl-tile { width: auto; min-width: clamp(64px, 16vw, 96px); padding: 0 clamp(12px, 3vw, 22px); font-size: clamp(1.4rem, 4vw, 2.1rem); }
-    .syl-slot { width: clamp(70px, 18vw, 110px); height: clamp(58px, 14.5vw, 86px); border-radius: 18px; border: 3px dashed #8FB0CC; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: clamp(1.5rem, 4.4vw, 2.3rem); transition: gap .2s; }
+    .syl-tile { width: auto; min-width: clamp(64px, 16vw, 88px); padding: 0 clamp(12px, 3vw, 20px); font-size: clamp(1.4rem, 4vw, 2.1rem); }
+    .syl-slot { width: clamp(70px, 18vw, 100px); height: clamp(58px, 14.5vw, 76px); border-radius: 18px; border: 3px dashed #8FB0CC; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: clamp(1.5rem, 4.4vw, 2.3rem); transition: gap .2s; }
     .syl-slot.filled { border-style: solid; border-color: #1E6322; background: linear-gradient(180deg, #69D16D 0%, #3EA844 100%); box-shadow: 0 6px 0 #1E6322, inset 0 3px 0 rgba(255,255,255,.35); }
-    .syl-bank { flex-wrap: wrap; margin-top: 22px; }
+    .syl-bank { flex-wrap: wrap; margin-top: 14px; }
     #slotRow.word-done { gap: 4px; }
     #slotRow.word-done .syl-slot { animation: pulseGold .6s ease 2; }
     .syl-tile.tile-disabled { opacity: .45; }
@@ -469,11 +476,11 @@
   </svg>
 
   <!-- SCHERMATA INIZIALE: SELEZIONE ETÀ -->
-  <section id="ageScreen" class="relative z-10 w-full max-w-3xl game-shell p-5 sm:p-8 text-center">
+  <section id="ageScreen" class="relative z-10 w-full max-w-2xl game-shell p-4 sm:p-6 text-center">
     <div class="flex flex-col items-center">
       <!-- Lypo SVG morbido -->
       <div class="lypo-float mb-2">
-        <svg viewBox="0 0 220 170" class="w-40 h-32 sm:w-48 sm:h-36 drop-shadow-md" aria-label="Lypo il polpo">
+        <svg viewBox="0 0 220 170" class="w-40 h-32 drop-shadow-md" aria-label="Lypo il polpo">
           <defs>
             <radialGradient id="lypoHeadStart" cx="35%" cy="28%" r="72%">
               <stop offset="0%" stop-color="#F6A285"/>
@@ -527,12 +534,12 @@
       <h1 class="text-2xl sm:text-4xl font-extrabold header-title mb-2">
         Costruisci la parola
       </h1>
-      <p class="text-base sm:text-lg opacity-95 mb-6 max-w-xl">
+      <p class="text-base sm:text-lg opacity-95 mb-4 max-w-xl">
         Ciao, sono <strong>Lypo</strong>! Quanti anni hai? Scegli la tua fascia d’età per adattare la difficoltà.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
-        <button id="selectAge67" class="btn-3d rounded-3xl p-5 sm:p-6 text-left bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white cursor-pointer">
+        <button id="selectAge67" class="btn-3d rounded-3xl p-4 sm:p-5 text-left bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white cursor-pointer">
           <div class="text-sm font-bold uppercase tracking-wide opacity-95 mb-1">Esploratore</div>
           <div class="text-3xl font-extrabold mb-2">6–7 anni</div>
           <div class="text-sm sm:text-base opacity-95 leading-snug">
@@ -540,7 +547,7 @@
           </div>
         </button>
 
-        <button id="selectAge810" class="btn-3d rounded-3xl p-5 sm:p-6 text-left bg-gradient-to-b from-[#4C9BE8] to-[#236AB9] text-white cursor-pointer">
+        <button id="selectAge810" class="btn-3d rounded-3xl p-4 sm:p-5 text-left bg-gradient-to-b from-[#4C9BE8] to-[#236AB9] text-white cursor-pointer">
           <div class="text-sm font-bold uppercase tracking-wide opacity-95 mb-1">Esperto</div>
           <div class="text-3xl font-extrabold mb-2">8–10 anni</div>
           <div class="text-sm sm:text-base opacity-95 leading-snug">
@@ -552,9 +559,9 @@
   </section>
 
   <!-- SCHERMATA DI GIOCO PRINCIPALE -->
-  <main id="gameScreen" class="hidden relative z-10 w-full max-w-4xl game-shell p-4 sm:p-6">
+  <main id="gameScreen" class="hidden relative z-10 w-full max-w-3xl game-shell p-3 sm:p-5">
     <!-- Intestazione -->
-    <header class="flex items-center justify-between gap-2 mb-4">
+    <header class="flex items-center justify-between gap-2 mb-3">
       <button id="backBtn" class="btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#F47B6A] to-[#D94E3B] text-white flex items-center justify-center text-2xl font-extrabold" aria-label="Torna alla scelta dell'età">
         ←
       </button>
@@ -581,7 +588,7 @@
     <!-- Lypo + Fumetto con l'INDIZIO in alto -->
     <div class="flex items-center gap-3 sm:gap-4 mb-2.5 w-full">
       <div id="lypoWrap" class="shrink-0">
-        <svg id="lypoStage" viewBox="0 0 300 200" class="w-32 h-[5.3rem] sm:w-56 sm:h-[9.3rem]" role="img" aria-label="Lypo"></svg>
+        <svg id="lypoStage" viewBox="0 0 300 200" class="w-32 h-[5.3rem]" role="img" aria-label="Lypo"></svg>
       </div>
 
       <div id="clueBanner" class="clue-banner lypo-comic-bubble flex-1 px-4 py-3 sm:px-6 sm:py-3.5 flex flex-col gap-1 text-left">
@@ -603,21 +610,21 @@
     </div>
 
     <!-- Area centrale con griglia -->
-    <div class="w-full rounded-3xl p-3 sm:p-5 bg-white/65 border-2 border-[#AFC8DD]/70 shadow-inner mb-5">
-      <div id="gridContainer" class="flex flex-col gap-3 sm:gap-3.5 items-center justify-center">
+    <div class="w-full rounded-3xl p-4 bg-white/65 border-2 border-[#AFC8DD]/70 shadow-inner mb-4">
+      <div id="gridContainer" class="flex flex-col gap-3 items-center justify-center">
         <!-- Generata via JS -->
       </div>
     </div>
 
     <!-- Barra pulsanti inferiore -->
     <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl mx-auto">
-      <button id="listenBtn" class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#4C9BE8] to-[#2164B5] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+      <button id="listenBtn" class="btn-3d rounded-full py-3 px-3 bg-gradient-to-b from-[#4C9BE8] to-[#2164B5] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
         <span>🔊</span><span>Ascolta</span>
       </button>
-      <button id="hintBtn" class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+      <button id="hintBtn" class="btn-3d rounded-full py-3 px-3 bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
         <span>💡</span><span>Aiuto</span>
       </button>
-      <button id="nextBtn" class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#F9B44C] to-[#E07F1F] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+      <button id="nextBtn" class="btn-3d rounded-full py-3 px-3 bg-gradient-to-b from-[#F9B44C] to-[#E07F1F] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
         <span>↪</span><span>Avanti</span>
       </button>
     </div>

@@ -789,10 +789,10 @@ function App() {
                                 di fantasia. Questo spazio nasce per
                                 accompagnare ogni ragazzo nella scoperta delle
                                 parole, con strumenti che rispettano tempi e
-                                modi diversi di imparare. 
+                                modi diversi di imparare.
                                 <br />
-                                Se vuoi sapere chi
-                                siamo, ecco qui i nostri contatti su Linkedin:
+                                Se vuoi sapere chi siamo, ecco qui i nostri
+                                contatti su Linkedin:
                             </p>
                             <a href="#chi-siamo" className="text-link">
                                 Scopri di più <ArrowRight size={17} />
@@ -806,7 +806,7 @@ function App() {
                     id="giochi-in-arrivo"
                     aria-label="Giochi in arrivo"
                 >
-                    <span>Altri giochi stanno arrivando a Lumilla.</span>
+                    <span>Altri giochi stanno arrivando a Lumylla.</span>
                 </section>
             </main>
 

@@ -1,6 +1,6 @@
 # Parole in gioco
 
-Landing page educativa ambientata nel mondo marino di Lumilla, pensata per ragazze e ragazzi dagli 8 ai 13 anni con un’attenzione speciale alla dislessia.
+Landing page educativa ambientata nel mondo marino di Lumylla, pensata per ragazze e ragazzi dagli 8 ai 13 anni con un’attenzione speciale alla dislessia.
 
 ## Struttura del progetto
 
@@ -8,7 +8,7 @@ Il progetto usa Vite e React. Per mantenere il codice semplice da aggiornare, la
 
 - `index.html`: contiene le informazioni di base della pagina e i collegamenti ai font ad alta leggibilità.
 - `src/index.css`: contiene palette, layout responsive, animazioni leggere, stati hover e regole di accessibilità visiva.
-- `src/App.tsx`: contiene i testi, le sezioni della pagina, l’elenco dei giochi, i controlli di accessibilità, Pyro e il lettore vocale.
+- `src/App.tsx`: contiene i testi, le sezioni della pagina, l’elenco dei giochi, i controlli di accessibilità, Lypo e il lettore vocale.
 - `public/media-generation-concept-landing-pyro-chiara-0-d2fce168-3578-4db7-96e6-3e2cd88dfc25.webp`: immagine concept usata nella sezione principale.
 - `public/games/game1/index.html`: gioco principale “Il Regno di Lumylla”, distribuito come pagina autonoma per essere semplice da pubblicare e aprire anche direttamente.
 

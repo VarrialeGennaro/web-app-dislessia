@@ -82,7 +82,7 @@ const games: Game[] = [
         number: "02",
         title: "Trova la parola nascosta",
         description:
-            "Cerca la parola giusta tra le lettere del mare di Lumilla.",
+            "Cerca la parola giusta tra le lettere del mare di Lumylla.",
         label: "Gioca ora",
         href: "#trova-la-parola",
         icon: Search,
@@ -102,7 +102,7 @@ const games: Game[] = [
     {
         number: "04",
         title: "Completa la frase",
-        description: "Scegli la parola che dà un senso alla frase di Pyro.",
+        description: "Scegli la parola che dà un senso alla frase di Lypo.",
         label: "In arrivo",
         href: "#giochi-in-arrivo",
         icon: MessageCircle,
@@ -397,7 +397,7 @@ function App() {
 
                     <div
                         className="hero-art"
-                        aria-label="Pyro esplora il mondo marino di Lumilla"
+                        aria-label="Lypo esplora il mondo marino di Lumylla"
                         role="img"
                     >
                         <div className="bubble bubble-one">P</div>
@@ -736,11 +736,11 @@ function App() {
                         </span>
                     </div>
                     <div className="how-copy">
-                        <p className="section-kicker">Il mondo di Lumilla</p>
+                        <p className="section-kicker">Il mondo di Lumylla</p>
                         <h2 id="how-title">Imparare è una scoperta</h2>
                         <p>
-                            Lumilla è un arcipelago pieno di isole, correnti
-                            gentili e parole nascoste. Pyro viaggia da un’isola
+                            Lumylla è un arcipelago pieno di isole, correnti
+                            gentili e parole nascoste. Lypo viaggia da un’isola
                             all’altra per raccogliere le lettere che il mare ha
                             portato via.
                         </p>
@@ -817,7 +817,7 @@ function App() {
                     </div>
                     <p>Un’avventura educativa per leggere con calma.</p>
                     <span className="footer-note">
-                        Fatto con cura per Lumilla{" "}
+                        Fatto con cura per Lumylla{" "}
                         <Heart size={14} fill="currentColor" />
                     </span>
                 </div>

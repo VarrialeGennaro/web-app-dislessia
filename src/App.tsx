@@ -84,7 +84,7 @@ const games: Game[] = [
         description:
             "Cerca la parola giusta tra le lettere del mare di Lumylla.",
         label: "Gioca ora",
-        href: "#trova-la-parola",
+        href: "/games/game_trova_parola/index.html",
         icon: Search,
         accent: "green",
         available: true,

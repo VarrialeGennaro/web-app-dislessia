@@ -651,8 +651,8 @@ a {
   font-size: 10px;
   font-weight: 700;
 }
-.speech-button:hover:not(:disabled) {
-  background: var(--soft-surface);
+.speech-button:hover {
+  background: var(--blue);
 }
 .speech-button:disabled {
   cursor: not-allowed;

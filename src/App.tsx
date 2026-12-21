@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import {
     Accessibility,
     ArrowRight,
-    ArrowUpRight,
+    /* ArrowUpRight, */
     BookOpen,
     Check,
     ChevronDown,

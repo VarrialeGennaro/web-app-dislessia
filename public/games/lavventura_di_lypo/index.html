@@ -139,10 +139,19 @@
                 background: #fff;
                 color: var(--ink);
                 font-weight: 600;
+                text-decoration: none;
+                cursor: pointer;
                 box-shadow: 0 4px 0 var(--ink);
                 transition:
+                    background-color 0.16s ease,
+                    color 0.16s ease,
                     transform 0.08s,
                     box-shadow 0.08s;
+            }
+            .btn:hover:not(:disabled) {
+                background: #ffe9a8;
+                color: var(--ink);
+                text-shadow: none;
             }
             .btn:active:not(:disabled) {
                 transform: translateY(3px);
@@ -159,6 +168,13 @@
                 background: var(--coral);
                 color: #fff;
                 text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+            }
+            .btn.primary.title-continue:hover:not(:disabled):not(:active) {
+                background: var(--coral);
+                color: #fff;
+                text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+                transform: translateY(-3px);
+                box-shadow: 0 7px 0 var(--ink);
             }
             .btn.big {
                 min-height: 60px;
@@ -255,8 +271,24 @@
                 top: calc(16px + var(--sat));
                 left: calc(76px + var(--sal));
             }
+            .global-music:not(.off) {
+                animation: music-wave 2.6s ease-in-out infinite;
+                will-change: transform;
+            }
+            .global-music:not(.off):active:not(:disabled) {
+                animation: none;
+            }
             .global-music.off {
                 background: #ffe9a8;
+            }
+            @keyframes music-wave {
+                0%,
+                100% {
+                    transform: translateY(2px);
+                }
+                50% {
+                    transform: translateY(-4px);
+                }
             }
             .badge {
                 position: absolute;
@@ -549,6 +581,150 @@
             }
             .titlebox .menu .btn {
                 justify-content: center;
+            }
+            .title-head {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                width: 100%;
+            }
+            .title-head .title-back {
+                flex-shrink: 0;
+            }
+            .title-head h1 {
+                font-size: clamp(1.45rem, 4.8vw, 2.45rem);
+                margin: 0;
+            }
+            .role-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+                width: 100%;
+                margin-top: 4px;
+            }
+            .role-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: 18px 16px 16px;
+                border: 3px solid var(--ink);
+                border-radius: 16px;
+                background: #fff;
+                color: var(--ink);
+                text-align: center;
+                cursor: pointer;
+                box-shadow: 0 4px 0 var(--ink);
+                transition:
+                    background-color 0.16s ease,
+                    transform 0.08s ease,
+                    box-shadow 0.08s ease;
+            }
+            .role-card:hover:not(:active) {
+                background: #ffe9a8;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 0 var(--ink);
+            }
+            .role-card:active {
+                transform: translateY(3px);
+                box-shadow: 0 1px 0 var(--ink);
+            }
+            .role-card:focus-visible {
+                outline: 4px solid #2d7ff9;
+                outline-offset: 2px;
+            }
+            .role-avatar {
+                position: relative;
+                width: 96px;
+                height: 96px;
+                border-radius: 50%;
+                border: 2px solid var(--line);
+                display: grid;
+                place-items: center;
+                overflow: visible;
+            }
+            .role-avatar.child {
+                background: #e3f2f6;
+            }
+            .role-avatar.parent {
+                background: var(--peach);
+            }
+            .role-avatar svg.face {
+                width: 84px;
+                height: 84px;
+            }
+            .role-badge {
+                position: absolute;
+                right: -4px;
+                bottom: -2px;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                border: 2px solid var(--ink);
+                background: var(--gold);
+                color: var(--ink);
+                display: none;
+                place-items: center;
+            }
+            .role-badge svg {
+                width: 16px;
+                height: 16px;
+            }
+            .role-card-copy {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .role-card strong {
+                font-size: 1.15rem;
+                font-weight: 700;
+                line-height: 1.2;
+                color: var(--deep);
+            }
+            .role-card .role-desc {
+                font-size: 0.9rem;
+                line-height: 1.3;
+                color: #5b6d7c;
+            }
+            @media (max-width: 520px) {
+                .role-grid {
+                    grid-template-columns: 1fr;
+                    gap: 12px;
+                }
+                .role-card {
+                    flex-direction: row;
+                    text-align: left;
+                    padding: 14px 16px;
+                }
+                .role-avatar {
+                    width: 72px;
+                    height: 72px;
+                    flex-shrink: 0;
+                }
+                .role-avatar svg.face {
+                    width: 62px;
+                    height: 62px;
+                }
+                .role-card-copy {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                }
+            }
+            @media (max-height: 520px) {
+                .role-avatar {
+                    width: 68px;
+                    height: 68px;
+                }
+                .role-avatar svg.face {
+                    width: 58px;
+                    height: 58px;
+                }
+                .role-card {
+                    padding: 12px;
+                    gap: 6px;
+                }
             }
             .choices {
                 display: flex;
@@ -1325,7 +1501,8 @@
                 .bigstar,
                 .btn.pulse,
                 .chip.glow,
-                .scard.glow .cardbtn {
+                .scard.glow .cardbtn,
+                .global-music:not(.off) {
                     animation: none;
                 }
             }
@@ -9358,7 +9535,22 @@
                         h(
                             "div",
                             { class: "titlebox" },
-                            h("h1", { text: L.T.title }),
+                            h(
+                                "div",
+                                { class: "title-head" },
+                                h(
+                                    "a",
+                                    {
+                                        class: "btn round title-back",
+                                        href: "/",
+                                        title: L.T.back,
+                                        "aria-label":
+                                            "Torna alla pagina principale",
+                                    },
+                                    ico("back"),
+                                ),
+                                h("h1", { text: L.T.title }),
+                            ),
                             h("p", { class: "sub", text: L.T.subtitle }),
                             h(
                                 "div",
@@ -9367,7 +9559,7 @@
                                     ? mk(
                                           L.T.cont,
                                           () => UI.continueGame(),
-                                          "primary",
+                                          "primary title-continue",
                                       )
                                     : null,
                                 mk(
@@ -9385,8 +9577,137 @@
                     focusFirst(el);
                 };
 
+                UI.askRole = () => {
+                    UI.closeAll();
+                    dlg = null;
+                    dq.length = 0;
+                    L.Audio.stopVoice();
+                    L.mode = "title";
+                    app.classList.add("title");
+                    hud.style.display = "none";
+                    L.Audio.music("calm");
+                    const parentSvg =
+                        '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+                        '<path d="M42 41c-4 6-5 11-8 15M48 42c-2 6-2 11-4 16M55 42c2 6 0 12 2 17M61 40c4 6 3 11 7 15" fill="none" stroke="#e85d5d" stroke-width="7" stroke-linecap="round"/>' +
+                        '<ellipse cx="52" cy="31" rx="15" ry="14" fill="#e85d5d"/>' +
+                        '<circle cx="47" cy="30" r="3.4" fill="#fff"/>' +
+                        '<circle cx="57" cy="30" r="3.4" fill="#fff"/>' +
+                        '<circle cx="47.5" cy="30.5" r="1.7" fill="#27394a"/>' +
+                        '<circle cx="57.5" cy="30.5" r="1.7" fill="#27394a"/>' +
+                        '<path d="M47 37q5 3.5 10 0" fill="none" stroke="#8f4937" stroke-width="2.2" stroke-linecap="round"/>' +
+                        '<path d="M18 50c-5 6-5 12-8 16M24 51c-2 7-2 13-4 18M31 51c2 7 0 13 2 19M37 49c5 6 4 12 9 16" fill="none" stroke="#3979c7" stroke-width="8" stroke-linecap="round"/>' +
+                        '<ellipse cx="28" cy="39" rx="16" ry="15" fill="#3979c7"/>' +
+                        '<circle cx="22.5" cy="38" r="3.7" fill="#fff"/>' +
+                        '<circle cx="33.5" cy="38" r="3.7" fill="#fff"/>' +
+                        '<circle cx="23" cy="38.5" r="1.9" fill="#27394a"/>' +
+                        '<circle cx="34" cy="38.5" r="1.9" fill="#27394a"/>' +
+                        '<path d="M22.5 46q5.5 4 11 0" fill="none" stroke="#1f4f8d" stroke-width="2.3" stroke-linecap="round"/>' +
+                        "</svg>";
+                    const childSvg =
+                        '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+                        '<path d="M28 49c-6 6-5 12-10 16M34 51c-3 6-2 12-5 17M40 52v17M46 51c3 6 2 12 5 17M52 49c6 6 5 12 10 16" fill="none" stroke="#ee8a68" stroke-width="7" stroke-linecap="round"/>' +
+                        '<ellipse cx="40" cy="37" rx="18" ry="17" fill="#ee8a68"/>' +
+                        '<ellipse cx="29" cy="43" rx="3.5" ry="2" fill="#f7b19a"/>' +
+                        '<ellipse cx="51" cy="43" rx="3.5" ry="2" fill="#f7b19a"/>' +
+                        '<circle cx="33.5" cy="36" r="4.7" fill="#fff"/>' +
+                        '<circle cx="46.5" cy="36" r="4.7" fill="#fff"/>' +
+                        '<circle cx="34" cy="36.5" r="2.4" fill="#27394a"/>' +
+                        '<circle cx="47" cy="36.5" r="2.4" fill="#27394a"/>' +
+                        '<circle cx="33.2" cy="35.5" r="0.9" fill="#fff"/>' +
+                        '<circle cx="46.2" cy="35.5" r="0.9" fill="#fff"/>' +
+                        '<path d="M35 45q5 4 10 0" fill="none" stroke="#8f4937" stroke-width="2.4" stroke-linecap="round"/>' +
+                        "</svg>";
+                    const mkCard = (role, label, desc, svg, badgeIcon, fn) =>
+                        h(
+                            "button",
+                            {
+                                class: "role-card role-" + role,
+                                type: "button",
+                                "aria-label": label + ": " + desc,
+                                on: {
+                                    click: () => {
+                                        L.Audio.init();
+                                        L.Audio.music("calm");
+                                        L.Audio.sfx("click");
+                                        fn();
+                                    },
+                                },
+                            },
+                            h(
+                                "div",
+                                { class: "role-avatar " + role },
+                                h("span", { html: svg }),
+                                h("span", { class: "role-badge" }, ico(badgeIcon)),
+                            ),
+                            h(
+                                "div",
+                                { class: "role-card-copy" },
+                                h("strong", { text: label }),
+                                h("span", { class: "role-desc", text: desc }),
+                            ),
+                        );
+                    const el = h(
+                        "div",
+                        { class: "titlescreen" },
+                        h(
+                            "div",
+                            { class: "titlebox wide" },
+                            h(
+                                "div",
+                                { class: "title-head" },
+                                h(
+                                    "a",
+                                    {
+                                        class: "btn round title-back",
+                                        href: "/",
+                                        title: L.T.back,
+                                        "aria-label":
+                                            "Torna alla pagina principale",
+                                    },
+                                    ico("back"),
+                                ),
+                                h("h1", { text: L.T.title }),
+                            ),
+                            h("p", {
+                                class: "sub",
+                                text: "Chi sta usando il gioco?",
+                            }),
+                            h(
+                                "div",
+                                { class: "role-grid" },
+                                mkCard(
+                                    "parent",
+                                    "Genitori",
+                                    "Apri le impostazioni",
+                                    parentSvg,
+                                    "gear",
+                                    () => {
+                                        UI.toTitle();
+                                        UI.settings();
+                                    },
+                                ),
+                                mkCard(
+                                    "child",
+                                    "Bambino/a",
+                                    "Entra subito nel gioco",
+                                    childSvg,
+                                    "star",
+                                    () => {
+                                        UI.closeModal("role");
+                                        if (G().hasSave()) UI.continueGame();
+                                        else UI.askAge();
+                                    },
+                                ),
+                            ),
+                        ),
+                    );
+                    UI.openModal("role", el, { closable: false });
+                    focusFirst(el);
+                };
+
                 UI.continueGame = () => {
                     if (!G().load()) return UI.askAge();
+                    UI.closeModal("role");
                     UI.closeModal("title");
                     UI.start(false);
                 };
@@ -9429,6 +9750,7 @@
                 };
 
                 UI.askAge = () => {
+                    UI.closeModal("role");
                     UI.closeModal("title");
                     const opt = (key) =>
                         h(
@@ -11031,7 +11353,7 @@
                     L.Input.init(L.$("#stage"));
                     L.World.init();
                     L.Game.applySettings();
-                    L.UI.toTitle();
+                    L.UI.askRole();
 
                     let last = performance.now();
                     let lastDraw = 0;

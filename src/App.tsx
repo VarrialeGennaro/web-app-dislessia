@@ -129,6 +129,28 @@ const games: Game[] = [
         accent: "green",
         available: true,
     },
+    {
+        number: "07",
+        title: "Rime di conchiglia",
+        description:
+            "Completa le filastrocche di Rio scegliendo la parola che fa rima.",
+        label: "Gioca ora",
+        href: "/games/Rime_di_conchiglia_e_correzioni/index.html",
+        icon: Waves,
+        accent: "orange",
+        available: true,
+    },
+    {
+        number: "08",
+        title: "L’intruso e gli indizi",
+        description:
+            "Trova la parola che non c’entra, raccogli gli indizi e risolvi il caso.",
+        label: "Gioca ora",
+        href: "/games/Nuovi_giochi_intruso_e_indizi/index.html",
+        icon: Sparkles,
+        accent: "yellow",
+        available: true,
+    },
 ];
 
 const backgroundOptions: Array<{

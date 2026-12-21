@@ -1922,7 +1922,6 @@
     }
 
     /* ===== Sillabe ===== */
-<<<<<<< HEAD
     .syl-tile { width: auto; min-width: clamp(64px, 16vw, 88px); padding: 0 clamp(12px, 3vw, 20px); font-size: clamp(1.4rem, 4vw, 2.1rem); }
     .syl-slot { width: clamp(70px, 18vw, 100px); height: clamp(58px, 14.5vw, 76px); border-radius: 18px; border: 3px dashed #8FB0CC; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: clamp(1.5rem, 4.4vw, 2.3rem); transition: gap .2s; }
     .syl-slot.filled { border-style: solid; border-color: #1E6322; background: linear-gradient(180deg, #69D16D 0%, #3EA844 100%); box-shadow: 0 6px 0 #1E6322, inset 0 3px 0 rgba(255,255,255,.35); }
@@ -1930,53 +1929,6 @@
     #slotRow.word-done { gap: 4px; }
     #slotRow.word-done .syl-slot { animation: pulseGold .6s ease 2; }
     .syl-tile.tile-disabled { opacity: .45; }
-=======
-    .syl-tile {
-      width: auto;
-      min-width: clamp(64px, 16vw, 96px);
-      padding: 0 clamp(12px, 3vw, 22px);
-      font-size: clamp(1.4rem, 4vw, 2.1rem);
-    }
-
-    .syl-slot {
-      width: clamp(70px, 18vw, 110px);
-      height: clamp(58px, 14.5vw, 86px);
-      border-radius: 18px;
-      border: 3px dashed #8FB0CC;
-      background: rgba(255, 255, 255, .75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: clamp(1.5rem, 4.4vw, 2.3rem);
-      transition: gap .2s;
-    }
-
-    .syl-slot.filled {
-      border-style: solid;
-      border-color: #1E6322;
-      background: linear-gradient(180deg, #69D16D 0%, #3EA844 100%);
-      box-shadow: 0 6px 0 #1E6322, inset 0 3px 0 rgba(255, 255, 255, .35);
-    }
-
-    .syl-bank {
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    #slotRow.word-done {
-      gap: 4px;
-    }
-
-    #slotRow.word-done .syl-slot {
-      animation: pulseGold .6s ease 2;
-    }
-
-    .syl-tile.tile-disabled {
-      opacity: .45;
-    }
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
   </style>
 </head>
 
@@ -2067,12 +2019,7 @@
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
-<<<<<<< HEAD
         <button id="selectAge67" class="btn-3d rounded-3xl p-4 sm:p-5 text-left bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white cursor-pointer">
-=======
-        <button id="selectAge67"
-          class="btn-3d rounded-3xl p-5 sm:p-6 text-left bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white cursor-pointer">
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
           <div class="text-sm font-bold uppercase tracking-wide opacity-95 mb-1">Esploratore</div>
           <div class="text-3xl font-extrabold mb-2">6–7 anni</div>
           <div class="text-sm sm:text-base opacity-95 leading-snug">
@@ -2081,12 +2028,7 @@
           </div>
         </button>
 
-<<<<<<< HEAD
         <button id="selectAge810" class="btn-3d rounded-3xl p-4 sm:p-5 text-left bg-gradient-to-b from-[#4C9BE8] to-[#236AB9] text-white cursor-pointer">
-=======
-        <button id="selectAge810"
-          class="btn-3d rounded-3xl p-5 sm:p-6 text-left bg-gradient-to-b from-[#4C9BE8] to-[#236AB9] text-white cursor-pointer">
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
           <div class="text-sm font-bold uppercase tracking-wide opacity-95 mb-1">Esperto</div>
           <div class="text-3xl font-extrabold mb-2">8–10 anni</div>
           <div class="text-sm sm:text-base opacity-95 leading-snug">
@@ -2101,15 +2043,8 @@
   <!-- SCHERMATA DI GIOCO PRINCIPALE -->
   <main id="gameScreen" class="hidden relative z-10 w-full max-w-3xl game-shell p-3 sm:p-5">
     <!-- Intestazione -->
-<<<<<<< HEAD
     <header class="flex items-center justify-between gap-2 mb-3">
       <button id="backBtn" class="btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#F47B6A] to-[#D94E3B] text-white flex items-center justify-center text-2xl font-extrabold" aria-label="Torna alla scelta dell'età">
-=======
-    <header class="flex items-center justify-between gap-2 mb-4">
-      <button id="backBtn"
-        class="btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#F47B6A] to-[#D94E3B] text-white flex items-center justify-center text-2xl font-extrabold"
-        aria-label="Torna alla scelta dell'età">
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
         ←
       </button>
 
@@ -2139,12 +2074,7 @@
     <!-- Lypo + Fumetto con l'INDIZIO in alto -->
     <div class="flex items-center gap-3 sm:gap-4 mb-2.5 w-full">
       <div id="lypoWrap" class="shrink-0">
-<<<<<<< HEAD
         <svg id="lypoStage" viewBox="0 0 300 200" class="w-32 h-[5.3rem]" role="img" aria-label="Lypo"></svg>
-=======
-        <svg id="lypoStage" viewBox="0 0 300 200" class="w-32 h-[5.3rem] sm:w-56 sm:h-[9.3rem]" role="img"
-          aria-label="Lypo"></svg>
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
       </div>
 
       <div id="clueBanner"
@@ -2175,7 +2105,6 @@
 
     <!-- Barra pulsanti inferiore -->
     <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl mx-auto">
-<<<<<<< HEAD
       <button id="listenBtn" class="btn-3d rounded-full py-3 px-3 bg-gradient-to-b from-[#4C9BE8] to-[#2164B5] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
         <span>🔊</span><span>Ascolta</span>
       </button>
@@ -2183,18 +2112,6 @@
         <span>💡</span><span>Aiuto</span>
       </button>
       <button id="nextBtn" class="btn-3d rounded-full py-3 px-3 bg-gradient-to-b from-[#F9B44C] to-[#E07F1F] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
-=======
-      <button id="listenBtn"
-        class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#4C9BE8] to-[#2164B5] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
-        <span>🔊</span><span>Ascolta</span>
-      </button>
-      <button id="hintBtn"
-        class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#6ED072] to-[#3EA844] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
-        <span>💡</span><span>Aiuto</span>
-      </button>
-      <button id="nextBtn"
-        class="btn-3d rounded-full py-3 sm:py-3.5 px-3 bg-gradient-to-b from-[#F9B44C] to-[#E07F1F] text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)
         <span>↪</span><span>Avanti</span>
       </button>
     </div>
@@ -2859,9 +2776,4 @@
     });
   </script>
 </body>
-<<<<<<< HEAD
 </html>
-=======
-
-</html>
->>>>>>> b62e7e8 (aggiunta di giochi 05 e 06 categoria)

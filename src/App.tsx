@@ -114,7 +114,7 @@ const games: Game[] = [
         title: "Rime tra le bolle",
         description: "Gioca con i suoni e trova le parole che fanno rima.",
         label: "Gioca ora",
-        href: "/games/05/index.html",
+        href: "/games/rime_tra_le_bolle/index.html",
         icon: Music2,
         accent: "blue",
         available: true,
@@ -124,9 +124,31 @@ const games: Game[] = [
         title: "Coppie di parole",
         description: "Gira le carte e abbina le parole che vanno insieme.",
         label: "Gioca ora",
-        href: "/games/06/index.html",
+        href: "/games/coppie_perdute/index.html",
         icon: Copy,
         accent: "green",
+        available: true,
+    },
+    {
+        number: "07",
+        title: "Rime di conchiglia",
+        description:
+            "Completa le filastrocche di Rio scegliendo la parola che fa rima.",
+        label: "Gioca ora",
+        href: "/games/Rime_di_conchiglia_e_correzioni/index.html",
+        icon: Waves,
+        accent: "orange",
+        available: true,
+    },
+    {
+        number: "08",
+        title: "L’intruso e gli indizi",
+        description:
+            "Trova la parola che non c’entra, raccogli gli indizi e risolvi il caso.",
+        label: "Gioca ora",
+        href: "/games/Nuovi_giochi_intruso_e_indizi/index.html",
+        icon: Sparkles,
+        accent: "yellow",
         available: true,
     },
 ];
@@ -380,7 +402,7 @@ function App() {
                         </p>
                         <a
                             className="primary-button"
-                            href="/games/game1/index.html"
+                            href="/games/lavventura_di_lypo/index.html"
                             aria-label="Apri il gioco principale Lumylla"
                         >
                             <Play size={20} fill="currentColor" />

@@ -163,6 +163,7 @@
       gapOptions: 2, // scelte per ogni parola
       storyCards: 3, // carte della storia da mettere in ordine
       storyExtra: 0, // carte estranee da lasciare fuori
+      oddCards: 3, // carte nei giochi "quale parola non c'entra"
       hintLevels: 3, // aiuti graduali disponibili
       offerHints: true, // propone un aiuto dopo qualche tentativo (mai in base al tempo)
       offerAfter: 2,
@@ -178,6 +179,7 @@
       gapOptions: 3,
       storyCards: 4,
       storyExtra: 0,
+      oddCards: 4,
       hintLevels: 3,
       offerHints: false,
       offerAfter: 3,
@@ -193,6 +195,7 @@
       gapOptions: 4,
       storyCards: 5,
       storyExtra: 1,
+      oddCards: 4,
       hintLevels: 2,
       offerHints: false,
       offerAfter: 4,
@@ -385,6 +388,13 @@
   };
   L.say = (who, text) => ({ who, text });
 
+  // ---- Indizi del caso della marmellata (quaderno degli indizi) ----
+  L.CLUES = [
+    { id: 'clue_lilla', who: 'lilla', icon: '✨', text: 'Vicino al vasetto c’era una piccola scaglia luccicante.' },
+    { id: 'clue_pino', who: 'pino', icon: '🪟', text: 'La finestrella è molto stretta: non ci passa chi ha le pinze.' },
+    { id: 'clue_rio', who: 'rio', icon: '💨', text: 'Una piccola ombra ha nuotato veloce. Io invece nuoto piano piano.' },
+  ];
+
   // ---- Testi dell'interfaccia (segnaposto per la futura localizzazione) ----
   L.T = {
     title: 'Il Regno di Lumylla',
@@ -478,6 +488,34 @@
       ],
     },
     {
+      id: 'rime',
+      title: 'Le conchiglie che cantano',
+      unlock: () => G().flag('rio_home'),
+      steps: [
+        { id: 'talked_rime', text: 'Parla con Rio.', target: () => 'rio_home' },
+        { id: 'rime_done', text: 'Completa le filastrocche delle conchiglie.', target: () => 'rio_home' },
+      ],
+    },
+    {
+      id: 'caso',
+      title: 'Chi ha mangiato la marmellata?',
+      // Si sblocca quando le tre missioni principali sono finite: Fiocco deve essere tornato a casa.
+      unlock: () => G().flag('main_done') && G().flag('lilla_done') && G().flag('pino_done'),
+      steps: [
+        { id: 'talked_caso', text: 'Parla con Nonna Tarta.', target: () => 'tarta' },
+        {
+          id: 'clues_done',
+          get text() {
+            const n = L.CLUES.filter((c) => G().flag(c.id)).length;
+            return 'Chiedi un indizio a Lilla, a Pino e a Rio (' + n + ' su 3).';
+          },
+          auto: () => L.CLUES.every((c) => G().flag(c.id)),
+          target: () => (!G().flag('clue_lilla') ? 'lilla' : !G().flag('clue_pino') ? 'pino' : 'rio_home'),
+        },
+        { id: 'caso_solved', text: 'Dì a Nonna Tarta chi è stato.', target: () => 'tarta' },
+      ],
+    },
+    {
       id: 'nori',
       title: 'Il canto del giardino',
       steps: [
@@ -527,6 +565,31 @@
 
   T.tarta = () => {
     const f = G().flag;
+    if (f('main_done') && f('lilla_done') && f('pino_done')) {
+      if (f('caso_solved')) {
+        return { lines: [say('tarta', 'Il mistero è risolto, piccolo detective! Il mio vasetto di marmellata è al sicuro. Quasi.')] };
+      }
+      if (!f('talked_caso')) {
+        return {
+          lines: [
+            say('tarta', 'Piccolo esploratore, è successa una cosa strana.'),
+            say('tarta', 'Stanotte qualcuno è entrato nella mia dispensa e ha mangiato la marmellata di alghe dolci.'),
+            say('tarta', 'Non voglio arrabbiarmi. Voglio solo capire chi è stato.'),
+            say('tarta', 'Lilla, Pino e Rio forse hanno visto qualcosa. Chiedi un indizio a ognuno di loro, poi torna da me.'),
+          ],
+          onEnd: () => G().setFlag('talked_caso'),
+        };
+      }
+      if (f('clues_done')) {
+        return {
+          lines: [say('tarta', 'Hai tutti gli indizi! Rileggiamoli insieme e scopriamo chi è stato.')],
+          onEnd: () => L.Puzzles.open('suspects'),
+        };
+      }
+      const names = { clue_lilla: 'Lilla', clue_pino: 'Pino', clue_rio: 'Rio' };
+      const todo = Object.keys(names).filter((k) => !f(k)).map((k) => names[k]);
+      return { lines: [say('tarta', 'Ti manca ancora un indizio da: ' + todo.join(', ') + '. Chiedi a loro!')] };
+    }
     if (f('main_done')) {
       const lines = [say('tarta', 'La comunità è di nuovo tranquilla, grazie a te, piccolo esploratore.')];
       if (!f('lilla_done') || !f('pino_done')) {
@@ -590,6 +653,15 @@
 
   T.lilla = () => {
     const f = G().flag;
+    if (f('talked_caso') && !f('clue_lilla')) {
+      return {
+        lines: [
+          say('lilla', 'La marmellata di Nonna Tarta? Forse ho visto qualcosa vicino alla dispensa!'),
+          say('lilla', 'Prima però aiutami a sistemare il mio cestino: ci sono cose mescolate e una non c’entra mai.'),
+        ],
+        onEnd: () => L.Puzzles.open('odd_lilla'),
+      };
+    }
     if (f('lilla_done')) {
       return { lines: [say('lilla', 'Che bella perla! Rio è davvero un amico speciale. Grazie di cuore.')] };
     }
@@ -637,6 +709,15 @@
 
   T.pino = () => {
     const f = G().flag;
+    if (f('talked_caso') && !f('clue_pino')) {
+      return {
+        lines: [
+          say('pino', 'Vuoi un indizio per la marmellata di Nonna Tarta? Certo, ci ho dato un’occhiata stamattina!'),
+          say('pino', 'Sto mettendo in ordine il mio scaffale, ma ci sono cose fuori posto. Mi dai una mano?'),
+        ],
+        onEnd: () => L.Puzzles.open('odd_pino'),
+      };
+    }
     if (f('pino_done')) {
       return { lines: [say('pino', 'Fiocco dorme tranquillo, adesso. Grazie, piccolo.')] };
     }
@@ -698,9 +779,36 @@
     },
   });
 
-  T.rioHome = () => ({
-    lines: [say('rio', 'Che bello essere a casa! La foresta è bella, ma la mia comunità è la più bella di tutte.')],
-  });
+  T.rioHome = () => {
+    if (G().flag('talked_caso') && !G().flag('clue_rio')) {
+      return {
+        lines: [
+          say('rio', 'Nonna Tarta cerca chi ha mangiato la marmellata? Io qualcosa l’ho visto, di notte!'),
+          say('rio', 'Sto sistemando le mie cose, ma sono tutte mescolate. Ce n’è sempre una che non c’entra. Mi aiuti?'),
+        ],
+        onEnd: () => L.Puzzles.open('odd_rio'),
+      };
+    }
+    if (!G().flag('rime_done')) {
+      if (!G().flag('talked_rime')) {
+        return {
+          lines: [
+            say('rio', 'Che bello essere a casa! Sulla spiaggia ho trovato delle conchiglie che cantano filastrocche.'),
+            say('rio', 'Ma hanno dimenticato l’ultima parola di ogni rima. Mi aiuti a ritrovarla?'),
+          ],
+          onEnd: () => {
+            G().setFlag('talked_rime');
+            L.Puzzles.open('rhymes');
+          },
+        };
+      }
+      return {
+        lines: [say('rio', 'Le conchiglie aspettano ancora le loro rime. Riproviamo?')],
+        onEnd: () => L.Puzzles.open('rhymes'),
+      };
+    }
+    return { lines: [say('rio', 'Le conchiglie cantano di nuovo! Sentile come sono contente.')] };
+  };
 
   const currentNames = { coral: 'corallo', gold: 'oro', teal: 'turchese' };
   const currentOrderText = () => (G().state.currentOrder || []).map((k) => currentNames[k]).join(', poi ');
@@ -770,6 +878,54 @@
   });
 
   // ---------------------------------------------------------------------------
+  // RIME DI CONCHIGLIA: filastrocche originali, da completare con la parola che fa rima.
+  // Figure = emoji PROVVISORIE. Rime e parole da verificare con una persona competente.
+  // ---------------------------------------------------------------------------
+  L.RHYME_ROUNDS = {
+    cane: { v1: 'Il bimbo dà al suo cane', v2: 'un pezzettino di', pair: 'cane', end: 'ane', ans: { w: 'pane', e: '🍞' }, others: [{ w: 'latte', e: '🥛' }, { w: 'pesce', e: '🐟' }, { w: 'mela', e: '🍎' }] },
+    luna: { v1: 'Sulla sabbia c’è una duna,', v2: 'e di notte spunta la', pair: 'duna', end: 'una', ans: { w: 'luna', e: '🌙' }, others: [{ w: 'sole', e: '☀️' }, { w: 'stella', e: '⭐' }, { w: 'vento', e: '💨' }] },
+    mela: { v1: 'Sul tavolo c’è una candela,', v2: 'accanto c’è una', pair: 'candela', end: 'ela', ans: { w: 'mela', e: '🍎' }, others: [{ w: 'pera', e: '🍐' }, { w: 'uva', e: '🍇' }, { w: 'torta', e: '🎂' }] },
+    sole: { v1: 'Nel prato nascono le viole,', v2: 'e in alto brilla il', pair: 'viole', end: 'ole', ans: { w: 'sole', e: '☀️' }, others: [{ w: 'luna', e: '🌙' }, { w: 'stella', e: '⭐' }, { w: 'vento', e: '💨' }] },
+    cuore: { v1: 'Ti regalo un bel fiore,', v2: 'con tutto il mio', pair: 'fiore', end: 'ore', ans: { w: 'cuore', e: '❤️' }, others: [{ w: 'mano', e: '✋' }, { w: 'libro', e: '📖' }, { w: 'pesce', e: '🐟' }] },
+    famiglia: { v1: 'Una piccola conchiglia', v2: 'è la casa di una', pair: 'conchiglia', end: 'iglia', ans: { w: 'famiglia', e: '👪' }, others: [{ w: 'sabbia', e: '🏖️' }, { w: 'polpo', e: '🐙' }, { w: 'pesce', e: '🐟' }] },
+    cavallo: { v1: 'Rio sta vicino al corallo,', v2: 'ma non è un grande', pair: 'corallo', end: 'allo', ans: { w: 'cavallo', e: '🐴' }, others: [{ w: 'polpo', e: '🐙' }, { w: 'granchio', e: '🦀' }, { w: 'pesce', e: '🐟' }] },
+  };
+
+  // ---------------------------------------------------------------------------
+  // GIOCHI "QUALE PAROLA NON C'ENTRA". Le figure sono emoji PROVVISORIE (da sostituire con
+  // illustrazioni proprie). Parole e gruppi vanno verificati da persone competenti (verified: false).
+  // kind: sem = significato, rhyme = rima, start = suono iniziale.
+  // ---------------------------------------------------------------------------
+  L.ODD_ROUNDS = {
+    mare: { kind: 'sem', cat: 'animali del mare', items: [{ w: 'pesce', e: '🐟' }, { w: 'granchio', e: '🦀' }, { w: 'polpo', e: '🐙' }], odd: { w: 'gatto', e: '🐱' }, why: 'Pesce, granchio e polpo vivono nel mare. Il gatto vive sulla terra.' },
+    frutta: { kind: 'sem', cat: 'frutti', items: [{ w: 'mela', e: '🍎' }, { w: 'pera', e: '🍐' }, { w: 'banana', e: '🍌' }], odd: { w: 'pane', e: '🍞' }, why: 'Mela, pera e banana sono frutti. Il pane no.' },
+    vestiti: { kind: 'sem', cat: 'cose da indossare', items: [{ w: 'cappello', e: '🎩' }, { w: 'calzino', e: '🧦' }, { w: 'sciarpa', e: '🧣' }], odd: { w: 'palla', e: '⚽' }, why: 'Cappello, calzino e sciarpa si indossano. La palla no.' },
+    cielo: { kind: 'sem', cat: 'cose che si vedono nel cielo', items: [{ w: 'sole', e: '☀️' }, { w: 'luna', e: '🌙' }, { w: 'stella', e: '⭐' }], odd: { w: 'albero', e: '🌳' }, why: 'Sole, luna e stella stanno nel cielo. L’albero sta sulla terra.' },
+    scuola: { kind: 'sem', cat: 'cose che si usano a scuola', items: [{ w: 'matita', e: '✏️' }, { w: 'quaderno', e: '📓' }, { w: 'penna', e: '🖊️' }], odd: { w: 'ombrello', e: '☂️' }, why: 'Matita, quaderno e penna si usano a scuola. L’ombrello no.' },
+    musica: { kind: 'sem', cat: 'strumenti musicali', items: [{ w: 'chitarra', e: '🎸' }, { w: 'tamburo', e: '🥁' }, { w: 'tromba', e: '🎺' }], odd: { w: 'forchetta', e: '🍴' }, why: 'Chitarra, tamburo e tromba si suonano. La forchetta si usa per mangiare.' },
+    viaggio: { kind: 'sem', cat: 'mezzi per spostarsi', items: [{ w: 'auto', e: '🚗' }, { w: 'treno', e: '🚆' }, { w: 'bici', e: '🚲' }], odd: { w: 'fiore', e: '🌸' }, why: 'Auto, treno e bici ci portano in giro. Il fiore no.' },
+    fattoria: { kind: 'sem', cat: 'animali della fattoria', items: [{ w: 'mucca', e: '🐄' }, { w: 'pecora', e: '🐑' }, { w: 'gallina', e: '🐔' }], odd: { w: 'delfino', e: '🐬' }, why: 'Mucca, pecora e gallina vivono in fattoria. Il delfino vive nel mare.' },
+    r_one: { kind: 'rhyme', items: [{ w: 'pallone', e: '⚽' }, { w: 'leone', e: '🦁' }, { w: 'limone', e: '🍋' }], odd: { w: 'mela', e: '🍎' }, why: 'Pallone, leone e limone finiscono tutte con “one”. Mela no.' },
+    r_ino: { kind: 'rhyme', items: [{ w: 'bambino', e: '👶' }, { w: 'pulcino', e: '🐥' }, { w: 'delfino', e: '🐬' }], odd: { w: 'gatto', e: '🐱' }, why: 'Bambino, pulcino e delfino finiscono tutte con “ino”. Gatto no.' },
+    r_ano: { kind: 'rhyme', items: [{ w: 'mano', e: '✋' }, { w: 'piano', e: '🎹' }, { w: 'vulcano', e: '🌋' }], odd: { w: 'luna', e: '🌙' }, why: 'Mano, piano e vulcano finiscono tutte con “ano”. Luna no.' },
+    s_m: { kind: 'start', items: [{ w: 'mela', e: '🍎' }, { w: 'mano', e: '✋' }, { w: 'mare', e: '🌊' }], odd: { w: 'pane', e: '🍞' }, why: 'Mela, mano e mare iniziano con la M. Pane inizia con la P.' },
+    s_l: { kind: 'start', items: [{ w: 'luna', e: '🌙' }, { w: 'lupo', e: '🐺' }, { w: 'libro', e: '📖' }], odd: { w: 'sole', e: '☀️' }, why: 'Luna, lupo e libro iniziano con la L. Sole inizia con la S.' },
+    s_p: { kind: 'start', items: [{ w: 'pane', e: '🍞' }, { w: 'pesce', e: '🐟' }, { w: 'pera', e: '🍐' }], odd: { w: 'topo', e: '🐭' }, why: 'Pane, pesce e pera iniziano con la P. Topo inizia con la T.' },
+  };
+
+  const oddPuzzle = (id, speaker, title, context, byLevel, clueId, after) => ({
+    id,
+    type: 'odd',
+    speaker,
+    title,
+    context,
+    instruction: 'Tocca la carta che non c’entra con le altre. Con l’altoparlante puoi ascoltare ogni parola.',
+    byLevel,
+    onSolved: () => G().setFlag(clueId),
+    after,
+  });
+
+  // ---------------------------------------------------------------------------
   // ENIGMI. Ogni enigma ha una motivazione narrativa, una meccanica chiara e una
   // conseguenza nel mondo. I parametri di difficoltà vengono da L.PROFILES.
   // ---------------------------------------------------------------------------
@@ -811,7 +967,9 @@
         ['Il tuo amico Rio'],
       ],
       // Le prime N parole (N = profilo.gaps) hanno il buco; le altre sono già scritte.
-      gapOrder: ['sabbia', 'conchiglie', 'scoglio', 'occhi'],
+      // L'elenco segue l'ordine di lettura del messaggio: così si parte sempre dalla
+      // prima parola, qualunque sia la difficoltà.
+      gapOrder: ['scoglio', 'sabbia', 'conchiglie', 'occhi'],
       gaps: {
         sabbia: {
           pre: 'sa', ans: 'bb', post: 'ia', opts: ['bb', 'b', 'pp', 'tt'],
@@ -994,6 +1152,63 @@
       },
       onSolved: () => G().setFlag('cave_story_seen'),
       after: () => [say('nori', 'L’eco ha ritrovato la strada. Torna alla pietra per una sfida diversa.')],
+    },
+
+    // 4. PAROLA CHE NON C'ENTRA: tre giochi, uno per ogni testimone del caso della marmellata
+    odd_lilla: oddPuzzle('odd_lilla', 'lilla', 'Il cestino di Lilla',
+      'Lilla ha messo nel cestino tante cose mescolate. In ogni gruppo ce n’è una che non c’entra.',
+      { esploratore: ['mare', 'frutta'], avventuriero: ['mare', 'frutta', 'vestiti'], maestro: ['r_one', 's_m', 'vestiti'] },
+      'clue_lilla',
+      () => [say('lilla', 'Grazie! Ora mi ricordo: vicino al vasetto c’era una piccola scaglia luccicante.'), say('lilla', 'L’ho segnata sul tuo quaderno degli indizi.')]),
+    odd_pino: oddPuzzle('odd_pino', 'pino', 'Lo scaffale di Pino',
+      'Pino sta sistemando lo scaffale. Ci sono delle cose fuori posto.',
+      { esploratore: ['cielo', 'scuola'], avventuriero: ['cielo', 'scuola', 'musica'], maestro: ['r_ino', 's_l', 'musica'] },
+      'clue_pino',
+      () => [say('pino', 'Che bello scaffale in ordine! Allora, la finestrella della dispensa è stretta stretta.'), say('pino', 'Io, con queste pinze, non ci passo. L’ho scritto sul tuo quaderno.')]),
+    odd_rio: oddPuzzle('odd_rio', 'rio', 'La collezione di Rio',
+      'Rio sta mettendo in ordine la sua collezione. Ogni gruppo ha una cosa che non c’entra.',
+      { esploratore: ['viaggio', 'fattoria'], avventuriero: ['viaggio', 'fattoria', 'vestiti'], maestro: ['r_ano', 's_p', 'fattoria'] },
+      'clue_rio',
+      () => [say('rio', 'Evviva! Ora ricordo: di notte ho visto una piccola ombra nuotare veloce veloce.'), say('rio', 'Io nuoto piano piano, quindi non ero io! L’ho scritto sul quaderno.')]),
+
+    // 5. INDAGINE: con i tre indizi si scopre chi è stato
+    suspects: {
+      id: 'suspects',
+      type: 'suspects',
+      speaker: 'tarta',
+      title: 'Chi ha mangiato la marmellata?',
+      context: 'Leggi gli indizi del tuo quaderno, uno alla volta. Poi scegli chi secondo te ha mangiato la marmellata.',
+      instruction: 'Tocca il sospettato che secondo te è stato.',
+      suspects: ['pino', 'rio', 'fiocco'],
+      culprit: 'fiocco',
+      why: 'Sì! Fiocco ha le scaglie, è piccolo e nuota veloce.',
+      reasons: {
+        pino: 'Pino ha le pinze e non passa dalla finestrella stretta. Rileggi gli indizi!',
+        rio: 'Rio nuota piano piano, ma l’ombra era veloce. Rileggi gli indizi!',
+      },
+      onSolved: () => G().setFlag('caso_solved'),
+      after: () => [
+        say('tarta', 'Era Fiocco! Piccolo com’è, è passato dalla finestrella.'),
+        say('fiocco', 'Scusa, Nonna Tarta! Avevo tanta fame dopo la grande paura e non volevo svegliare nessuno.'),
+        say('tarta', 'Mi basta che la prossima volta tu chieda. Faremo un vasetto di marmellata in più per tutti!'),
+        say('narr', 'Hai risolto il mistero! Il tuo quaderno degli indizi è completo.'),
+      ],
+    },
+
+    // 6. RIME DI CONCHIGLIA: completare la filastrocca con la parola che fa rima
+    rhymes: {
+      id: 'rhymes',
+      type: 'rhyme',
+      speaker: 'rio',
+      title: 'Le conchiglie che cantano',
+      context: 'Le conchiglie cantano filastrocche, ma hanno dimenticato l’ultima parola. Trovala: deve finire con lo stesso suono della riga sopra.',
+      instruction: 'Tocca la parola che completa la filastrocca. Con l’altoparlante puoi ascoltare ogni parola.',
+      byLevel: { esploratore: ['cane', 'luna'], avventuriero: ['cane', 'mela', 'sole'], maestro: ['cuore', 'famiglia', 'cavallo'] },
+      onSolved: () => G().setFlag('rime_done'),
+      after: () => [
+        say('rio', 'Che belle rime! Ora le conchiglie cantano di nuovo.'),
+        say('rio', 'Grazie, piccolo esploratore. Con te le parole trovano sempre il loro posto.'),
+      ],
     },
   };
 
@@ -2062,6 +2277,40 @@
 
   // Conchiglia musicale del Giardino dei Coralli.
   const CURRENT_COLORS = { coral: '#EE8A68', gold: '#F2C14E', teal: '#56B8AE' };
+  // Schiarisce o scurisce un colore "#RRGGBB" mescolandolo con un altro colore.
+  const shellTone = (hex, to, t) => {
+    const n = parseInt(hex.slice(1), 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return 'rgb(' + ch.map((v, i) => Math.round(v + (to[i] - v) * t)).join(',') + ')';
+  };
+  // Stessa forma della conchiglia degli oggetti, ma tutta del colore indicato.
+  const tintedShell = (c, col) => {
+    c.save();
+    c.translate(0, -20);
+    c.scale(1.25, 1.25);
+    c.beginPath();
+    c.moveTo(0, 15);
+    c.arc(0, 15, 27, Math.PI * 1.15, Math.PI * 1.85);
+    c.closePath();
+    c.fillStyle = lin(c, -20, -12, 20, 14, [
+      [0, shellTone(col, [255, 255, 255], 0.5)],
+      [1, col],
+    ]);
+    c.fill();
+    c.strokeStyle = shellTone(col, [40, 40, 60], 0.35);
+    c.lineWidth = 1.8;
+    c.stroke();
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI * 1.15 + (i / 5) * Math.PI * 0.7;
+      c.beginPath();
+      c.moveTo(0, 15);
+      c.lineTo(Math.cos(a) * 27, 15 + Math.sin(a) * 27);
+      c.stroke();
+    }
+    c.fillStyle = col;
+    c.fillRect(-6, 14, 12, 4);
+    c.restore();
+  };
   A.currentShell = (c, x, y, o) => {
     const col = CURRENT_COLORS[o.color] || CURRENT_COLORS.teal;
     const pulse = 1 + Math.sin((o.t || 0) * 3) * 0.06;
@@ -2070,8 +2319,14 @@
     shadow(c, 28, 9, 0.18);
     c.scale(pulse, pulse);
     ell(c, 0, -22, o.active ? 30 : 24, o.active ? 20 : 15, o.active ? col + '55' : 'rgba(255,255,255,.18)');
-    A.item(c, 'conchiglia', 0, -20, 1.25);
-    ell(c, 0, -22, 6, 6, col, '#FFFFFF', 1.5);
+    if (o.plain) {
+      // Conchiglia dei giochi del giardino: resta rosa, con il pallino.
+      A.item(c, 'conchiglia', 0, -20, 1.25);
+      ell(c, 0, -22, 6, 6, col, '#FFFFFF', 1.5);
+    } else {
+      // Conchiglie della melodia: tutta la conchiglia ha il colore da seguire.
+      tintedShell(c, col);
+    }
     if (o.active) {
       A.starShape(c, -21, -46, 4, 1.8, '#FFFFFF');
       A.starShape(c, 22, -39, 3.5, 1.5, '#FFFFFF');
@@ -2448,10 +2703,27 @@
         c.arc(42, 42, 42, 0, TAU);
         c.fill();
         const o = { t: 0.3, face: 1 };
-        if (who === 'tarta') A.turtle(c, 38, 80, Object.assign(o, { face: 1 }), 0);
-        else if (who === 'pino') A.crab(c, 42, 80, o);
+        if (who === 'tarta') {
+          // Nonna Tarta è larga (coda e muso inclusi): la rimpicciolisco
+          // e la centro nel cerchio, così non viene tagliata ai lati.
+          c.save();
+          c.translate(42, 42);
+          c.scale(0.62, 0.62);
+          A.turtle(c, -3.5, 42, Object.assign(o, { face: 1 }), 0);
+          c.restore();
+        } else if (who === 'pino') A.crab(c, 42, 80, o);
         else if (who === 'lilla') A.jelly(c, 42, 98, o);
-        else if (who === 'rio') A.seahorse(c, 38, 82, o);
+        else if (who === 'rio') {
+          // il cavalluccio è alto e stretto: ingrandisco e centro la testa, con il corpo tagliato dal cerchio
+          c.save();
+          c.beginPath();
+          c.arc(42, 42, 42, 0, TAU);
+          c.clip();
+          c.translate(34, 44);
+          c.scale(1.5, 1.5);
+          A.seahorse(c, -12, 97.4, o);
+          c.restore();
+        }
         else if (who === 'fiocco') A.fish(c, 46, 72, o);
         else if (who === 'nori') A.fish(c, 46, 72, Object.assign(o, { face: -1 }));
         else A.item(c, 'star', 42, 42, 1.3);
@@ -2838,7 +3110,7 @@
   };
   Q.done = (q) => Q.stepIndex(q) >= q.steps.length;
   Q.currentStep = (q) => q.steps[Q.stepIndex(q)] || null;
-  Q.started = (q) => q.main || G.flag(q.steps[0].id);
+  Q.started = (q) => q.main || (q.unlock ? q.unlock() : G.flag(q.steps[0].id));
   // Missione seguita: quella scelta dal giocatore, altrimenti la principale
   Q.tracked = () => {
     let q = Q.get(G.state.tracked || 'main');
@@ -3241,7 +3513,7 @@
 
       add({
         id: 'garden_games', kind: 'currentShell', x: 7.7, y: 7.8, r: 0,
-        draw(c, sx, sy, t) { Art.currentShell(c, sx, sy, { t, color: 'gold', active: true }); },
+        draw(c, sx, sy, t) { Art.currentShell(c, sx, sy, { t, color: 'gold', active: true, plain: true }); },
         act: {
           label: 'Gioca', range: 2.2,
           fn: () => L.Puzzles.openRandom(['garden_letters', 'garden_words', 'garden_story'], 'garden'),
@@ -4791,6 +5063,18 @@
           !done && tracked ? h('div', { class: 'muted', text: 'Stai seguendo questa missione.' }) : null)
       );
     });
+    if (G().flag('talked_caso')) {
+      const book = h('div', { class: 'clue-list' });
+      L.CLUES.forEach((c) =>
+        book.appendChild(
+          G().flag(c.id)
+            ? h('div', { class: 'clue' }, h('span', { class: 'clue-ico', 'aria-hidden': 'true', text: c.icon }), h('span', { class: 'ctext', text: c.text }))
+            : h('div', { class: 'clue empty' }, h('span', { class: 'clue-ico', 'aria-hidden': 'true', text: '❔' }), h('span', { class: 'ctext', text: 'Un indizio ancora da trovare.' }))
+        )
+      );
+      body.appendChild(h('h3', { text: 'Quaderno degli indizi' + (G().flag('caso_solved') ? ' (mistero risolto)' : '') }));
+      body.appendChild(book);
+    }
     const st = G().state;
     const acc = h('div', { class: 'accs' });
     for (let i = 0; i < 3; i++) {
@@ -5028,6 +5312,13 @@
     let wrong = 0;
     let hintIdx = 0;
     let done = false;
+    let activeRead = null;
+    const stopRead = () => {
+      if (activeRead) {
+        activeRead.clear();
+        activeRead = null;
+      }
+    };
     const ctx = { def, prof, content, speaker: def.speaker, hints: [] };
     ctx.msg = (text, kind) => {
       msgEl.textContent = text || '';
@@ -5041,10 +5332,41 @@
         ctx.msg('Non c’è fretta. Vuoi un aiuto? Tocca “Aiuto”.', 'soft');
       }
     };
-    ctx.say = (text, opts) => sp(text, def.speaker, opts);
+    ctx.say = (text, opts) => {
+      stopRead();
+      sp(text, def.speaker, opts);
+    };
+    ctx.read = (els) => {
+      const list = (Array.isArray(els) ? els : [els]).filter((el) => el && el.textContent);
+      stopRead();
+      L.Audio.stopVoice();
+      if (!list.length) return;
+      const playAt = (idx) => {
+        if (idx >= list.length) {
+          activeRead = null;
+          return;
+        }
+        const el = list[idx];
+        const txt = el.textContent;
+        const ctrl = L.UI.readAloud(el, txt);
+        activeRead = ctrl;
+        if (L.Audio.supported && G().settings.voice > 0) {
+          L.Audio.init();
+          L.Audio.speak(txt, def.speaker, {
+            onboundary: (b) => ctrl.mark(b),
+            onend: () => {
+              ctrl.finish();
+              if (activeRead === ctrl) playAt(idx + 1);
+            },
+          });
+        }
+      };
+      playAt(0);
+    };
     ctx.solve = () => {
       if (done) return;
       done = true;
+      stopRead();
       L.Audio.sfx('success');
       hintBtn.style.display = 'none';
       ctx.msg('Bravo! Ce l’hai fatta.', 'ok');
@@ -5055,6 +5377,7 @@
       go.focus({ preventScroll: true });
     };
     const finish = () => {
+      stopRead();
       L.Audio.stopVoice();
       L.UI.closeModal('puzzle');
       def.onSolved();
@@ -5072,7 +5395,7 @@
         ctx.msg('Non ci sono altri aiuti. Prova ancora, con calma: puoi farcela. Oppure chiudi e torna più tardi.', 'soft');
       }
     };
-    const laterBtn = h('button', { class: 'btn', on: { click: () => { L.Audio.stopVoice(); L.UI.closeModal('puzzle'); } } }, h('span', { text: 'Più tardi' }));
+    const laterBtn = h('button', { class: 'btn', on: { click: () => { stopRead(); L.Audio.stopVoice(); L.UI.closeModal('puzzle'); } } }, h('span', { text: 'Più tardi' }));
     const foot = h('div', { class: 'pz-foot' }, laterBtn, hintBtn);
     const intro = h('p', { class: 'pz-intro', text: def.context });
     const instr = h('p', { class: 'pz-instr', text: def.instruction });
@@ -5081,7 +5404,7 @@
       h('div', { class: 'pz-head' }, h('img', { class: 'portrait', src: L.Icons.portrait(def.speaker), alt: '' }), h('h2', { text: def.title }), readBtn),
       intro, instr, content, msgEl, foot);
     const el = h('div', { class: 'dim' }, card);
-    L.UI.openModal('puzzle', el, { onClose: () => L.Audio.stopVoice() });
+    L.UI.openModal('puzzle', el, { onClose: () => { stopRead(); L.Audio.stopVoice(); } });
     types[def.type](ctx);
     if (G().settings.autoRead) sp(def.context + ' ' + def.instruction, def.speaker);
     laterBtn.focus({ preventScroll: true });
@@ -5315,6 +5638,9 @@
     const n = ids.length;
     const slots = new Array(n).fill(null);
     const locked = new Array(n).fill(false);
+    // etichette delle caselle: la prima è la domanda, l'ultima è sempre "Infine…"
+    const MID = ['Poi…', 'Dopo…', 'Più tardi…'];
+    const slotLabel = (i) => (i === 0 ? 'Cosa è successo per primo?' : i === n - 1 ? 'Infine…' : MID[Math.min(i - 1, MID.length - 1)]);
     const slotsEl = h('div', { class: 'pz-story' });
     const poolEl = h('div', { class: 'pz-cards' });
 
@@ -5328,7 +5654,7 @@
       slots.forEach((o, i) => {
         const cell = h('div', { class: 'sslot' }, h('span', { class: 'num', text: String(i + 1) }));
         if (o) cell.appendChild(cardEl(o, () => { if (!locked[i]) { o.used = false; slots[i] = null; paint(); } }, locked[i] ? 'locked' : o.glow ? 'glow' : ''));
-        else cell.appendChild(h('div', { class: 'empty', text: i === 0 ? 'Cosa è successo per primo?' : 'Poi…' }));
+        else cell.appendChild(h('div', { class: 'empty', text: slotLabel(i) }));
         slotsEl.appendChild(cell);
       });
       poolEl.innerHTML = '';
@@ -5470,6 +5796,225 @@
       },
     ];
     render();
+  };
+
+  // ---------------------------------------------------------------------------
+  // 5. QUALE PAROLA NON C'ENTRA (significato, rima, suono iniziale)
+  // Ogni carta ha figura + parola + ascolto. Un errore la spegne, senza penalità.
+  // ---------------------------------------------------------------------------
+  types.odd = (ctx) => {
+    const { def, prof, content } = ctx;
+    const ids = def.byLevel[G().level()];
+    const n = ids.length;
+    let ri = 0;
+    let cards = [];
+    let locked = false;
+    const roundEl = h('div', { class: 'odd-round' });
+    const qEl = h('div', { class: 'odd-q' });
+    const grid = h('div', { class: 'odd-grid' });
+    const nextWrap = h('div', { class: 'odd-next' });
+    const round = () => L.ODD_ROUNDS[ids[ri]];
+    const QUESTION = {
+      sem: 'Quale non c’entra con le altre?',
+      rhyme: 'Quale parola non fa rima con le altre?',
+      start: 'Quale parola non inizia come le altre?',
+    };
+    const words = () => cards.map((c) => c.w).join(', ');
+
+    const paint = () => {
+      grid.innerHTML = '';
+      cards.forEach((c) => {
+        const cls = 'oddc' + (c.ok ? ' ok' : '') + (c.dis ? ' dis' : '') + (c.gone ? ' gone' : '');
+        grid.appendChild(
+          h('div', { class: cls },
+            h('button', { class: 'oddbtn', disabled: !!(c.dis || c.gone || locked), 'aria-label': c.w, on: { click: () => pick(c) } },
+              h('span', { class: 'em', 'aria-hidden': 'true', text: c.e }),
+              h('span', { class: 'ow', text: c.w })),
+            h('button', { class: 'btn round small', 'aria-label': 'Ascolta: ' + c.w, on: { click: () => ctx.say(c.w) } }, ico('speaker')))
+        );
+      });
+    };
+    const setup = () => {
+      const r = round();
+      locked = false;
+      nextWrap.innerHTML = '';
+      ctx.msg('');
+      roundEl.textContent = 'Gioco ' + (ri + 1) + ' di ' + n;
+      qEl.textContent = QUESTION[r.kind];
+      const others = L.shuffle(r.items.slice()).slice(0, Math.max(2, prof.oddCards - 1));
+      cards = L.shuffle(others.map((c) => ({ w: c.w, e: c.e, odd: false })).concat([{ w: r.odd.w, e: r.odd.e, odd: true }]));
+      paint();
+      if (G().settings.autoRead) ctx.say(qEl.textContent + ' ' + words());
+    };
+    const pick = (c) => {
+      if (locked || c.dis || c.gone) return;
+      const r = round();
+      if (c.odd) {
+        locked = true;
+        c.ok = true;
+        L.Audio.sfx('collect');
+        ctx.msg('Giusto! ' + r.why, 'ok');
+        ctx.say(r.why);
+        paint();
+        const last = ri === n - 1;
+        nextWrap.appendChild(h('button', { class: 'btn primary', on: { click: () => { if (last) ctx.solve(); else { ri++; setup(); } } } }, h('span', { text: last ? 'Fatto' : 'Avanti' }), ico('next')));
+      } else {
+        c.dis = true;
+        ctx.attempt();
+        ctx.msg(r.kind === 'sem' ? 'Questa c’entra con le altre. Guarda ancora!' : 'Questa va bene con le altre. Ascolta ancora!', 'soft');
+        paint();
+      }
+    };
+    content.append(roundEl, qEl, grid, nextWrap);
+    setup();
+    ctx.hints = [
+      () => { ctx.msg('Ascolto tutte le parole, con calma.', 'hint'); ctx.say(words()); },
+      () => {
+        const r = round();
+        ctx.msg(r.kind === 'sem' ? 'Pensa a questo gruppo: ' + r.cat + '.' : r.kind === 'rhyme' ? 'Ascolta come finiscono le parole.' : 'Ascolta come iniziano le parole.', 'hint');
+        ctx.say(r.kind === 'sem' ? 'Pensa a questo gruppo: ' + r.cat : r.kind === 'rhyme' ? 'Ascolta come finiscono le parole.' : 'Ascolta come iniziano le parole.');
+      },
+      () => {
+        const left = cards.filter((c) => !c.odd && !c.dis && !c.gone);
+        if (left.length > 1) { left[0].gone = true; paint(); ctx.msg('Ho tolto una parola che c’entra con le altre.', 'hint'); }
+        else ctx.msg('Ne sono rimaste poche: ora puoi scegliere tu.', 'hint');
+      },
+    ];
+  };
+
+  // ---------------------------------------------------------------------------
+  // 6. INDAGINE: rileggere gli indizi del quaderno e scegliere il colpevole
+  // ---------------------------------------------------------------------------
+  types.suspects = (ctx) => {
+    const { def, content } = ctx;
+    const clues = L.CLUES.filter((c) => G().flag(c.id));
+    const state = {};
+    let locked = false;
+    const list = h('div', { class: 'clue-list' });
+    clues.forEach((c) =>
+      list.appendChild(
+        h('div', { class: 'clue' },
+          h('span', { class: 'clue-ico', 'aria-hidden': 'true', text: c.icon }),
+          h('span', { class: 'ctext', text: c.text }),
+          h('button', { class: 'btn round small', 'aria-label': 'Ascolta l’indizio', on: { click: () => ctx.say(c.text) } }, ico('speaker'))))
+    );
+    const grid = h('div', { class: 'sus-grid' });
+    const paint = () => {
+      grid.innerHTML = '';
+      def.suspects.forEach((who) =>
+        grid.appendChild(
+          h('button', { class: 'sus' + (state[who] === 'no' ? ' dis' : '') + (state[who] === 'ok' ? ' ok' : ''), disabled: locked || state[who] === 'no', on: { click: () => pick(who) } },
+            h('img', { src: L.Icons.portrait(who), alt: '' }),
+            h('span', { class: 'ow', text: L.SPEAKERS[who].name }))
+        )
+      );
+    };
+    const pick = (who) => {
+      if (locked) return;
+      if (who === def.culprit) {
+        locked = true;
+        state[who] = 'ok';
+        L.Audio.sfx('collect');
+        ctx.msg(def.why, 'ok');
+        ctx.say(def.why);
+        paint();
+        setTimeout(() => ctx.solve(), 3200);
+      } else {
+        state[who] = 'no';
+        ctx.attempt();
+        ctx.msg(def.reasons[who], 'soft');
+        ctx.say(def.reasons[who]);
+        paint();
+      }
+    };
+    content.append(h('h3', { class: 'odd-q', text: 'Il tuo quaderno degli indizi' }), list, h('h3', { class: 'odd-q', text: 'Chi è stato?' }), grid);
+    paint();
+    ctx.hints = [
+      () => { ctx.msg('Rileggi gli indizi uno alla volta. Il primo parla di una scaglia: chi ha le scaglie?', 'hint'); ctx.say('Il primo indizio parla di una scaglia. Chi ha le scaglie?'); },
+      () => { state.pino = 'no'; paint(); ctx.msg(def.reasons.pino, 'hint'); ctx.say(def.reasons.pino); },
+      () => { state.rio = 'no'; paint(); ctx.msg(def.reasons.rio, 'hint'); ctx.say(def.reasons.rio); },
+    ];
+  };
+
+  // ---------------------------------------------------------------------------
+  // 7. RIME DI CONCHIGLIA: completare la filastrocca con la parola che fa rima
+  // ---------------------------------------------------------------------------
+  types.rhyme = (ctx) => {
+    const { def, prof, content } = ctx;
+    const ids = def.byLevel[G().level()];
+    const n = ids.length;
+    let ri = 0;
+    let cards = [];
+    let locked = false;
+    const roundEl = h('div', { class: 'odd-round' });
+    const v1 = h('p', { class: 'verse' });
+    const v2 = h('p', { class: 'verse' });
+    const grid = h('div', { class: 'odd-grid' });
+    const nextWrap = h('div', { class: 'odd-next' });
+    const round = () => L.RHYME_ROUNDS[ids[ri]];
+    const verses = () => [v1, v2];
+
+    const paint = () => {
+      grid.innerHTML = '';
+      cards.forEach((c) => {
+        const cls = 'oddc' + (c.ok ? ' ok' : '') + (c.dis ? ' dis' : '') + (c.gone ? ' gone' : '');
+        grid.appendChild(
+          h('div', { class: cls },
+            h('button', { class: 'oddbtn', disabled: !!(c.dis || c.gone || locked), 'aria-label': c.w, on: { click: () => pick(c) } },
+              h('span', { class: 'em', 'aria-hidden': 'true', text: c.e }),
+              h('span', { class: 'ow', text: c.w })),
+            h('button', { class: 'btn round small', 'aria-label': 'Ascolta: ' + c.w, on: { click: () => ctx.say(c.w) } }, ico('speaker')))
+        );
+      });
+    };
+    const setup = () => {
+      const r = round();
+      locked = false;
+      nextWrap.innerHTML = '';
+      ctx.msg('');
+      roundEl.textContent = 'Filastrocca ' + (ri + 1) + ' di ' + n;
+      v1.textContent = r.v1;
+      v2.textContent = r.v2 + ' …';
+      const others = L.shuffle(r.others.slice()).slice(0, Math.max(2, prof.oddCards - 1));
+      cards = L.shuffle(others.map((c) => ({ w: c.w, e: c.e, ok: false })).concat([{ w: r.ans.w, e: r.ans.e, right: true }]));
+      paint();
+      if (G().settings.autoRead) ctx.read(verses());
+    };
+    const pick = (c) => {
+      if (locked || c.dis || c.gone) return;
+      const r = round();
+      if (c.right) {
+        locked = true;
+        c.ok = true;
+        v2.textContent = r.v2 + ' ' + r.ans.w + '.';
+        L.Audio.sfx('collect');
+        const t = 'Giusto! “' + r.pair + '” e “' + r.ans.w + '” finiscono con “' + r.end + '”.';
+        ctx.msg(t, 'ok');
+        ctx.say(t);
+        paint();
+        const last = ri === n - 1;
+        nextWrap.append(
+          h('button', { class: 'btn', on: { click: () => ctx.read(verses()) } }, ico('speaker'), h('span', { text: 'Ascolta la filastrocca' })),
+          h('button', { class: 'btn primary', on: { click: () => { if (last) ctx.solve(); else { ri++; setup(); } } } }, h('span', { text: last ? 'Fatto' : 'Avanti' }), ico('next'))
+        );
+      } else {
+        c.dis = true;
+        ctx.attempt();
+        ctx.msg('Ascolta bene come finisce la parola: non fa rima. Riprova!', 'soft');
+        paint();
+      }
+    };
+    content.append(roundEl, h('div', { class: 'verses' }, v1, v2, h('button', { class: 'btn round small', 'aria-label': 'Ascolta la filastrocca', on: { click: () => ctx.read(verses()) } }, ico('speaker'))), grid, nextWrap);
+    setup();
+    ctx.hints = [
+      () => { ctx.msg('Ascolta la filastrocca, con calma.', 'hint'); ctx.read(verses()); },
+      () => { const r = round(); const t = 'Cerca una parola che finisce con “' + r.end + '”, come “' + r.pair + '”.'; ctx.msg(t, 'hint'); ctx.say(t); },
+      () => {
+        const left = cards.filter((c) => !c.right && !c.dis && !c.gone);
+        if (left.length > 1) { left[0].gone = true; paint(); ctx.msg('Ho tolto una parola che non fa rima.', 'hint'); }
+        else ctx.msg('Ne sono rimaste poche: ora puoi scegliere tu.', 'hint');
+      },
+    ];
   };
 })();
 

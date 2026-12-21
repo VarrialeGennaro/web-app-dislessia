@@ -324,7 +324,7 @@ function App() {
                         </span>
                         <span className="brand-copy">
                             <strong>Il Regno</strong>
-                            <strong>di Lumilla</strong>
+                            <strong>di Lumylla</strong>
                         </span>
                     </a>
 

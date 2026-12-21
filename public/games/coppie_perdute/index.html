@@ -1286,8 +1286,6 @@
     .game-shell {
       position: relative;
       z-index: 1;
-      max-width: 1440px;
-      /* alza o abbassa questo valore */
       background: rgba(246, 234, 210, 0.94);
       backdrop-filter: blur(12px);
       border: 3px solid rgba(255, 255, 255, 0.72);
@@ -1962,38 +1960,42 @@
     /* ===== Adattamento Gioco 06: L'Archivio delle Coppie Perdute ===== */
     .site-home {
       position: absolute;
-      top: 16px;
-      left: 16px;
+      top: 18px;
+      left: 20px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 8px 13px;
-      border: 1px solid rgba(38, 69, 103, 0.16);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 700;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 3px solid #27394a;
+      border-radius: 50%;
+      background: #fff;
+      color: #27394a;
       text-decoration: none;
-      box-shadow: 0 6px 14px rgba(45, 77, 93, 0.1);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #27394a;
+      transition: background-color 0.16s ease, transform 0.08s, box-shadow 0.08s;
       z-index: 5;
     }
 
-    .site-home-mark {
-      display: grid;
+    .site-home svg {
       width: 26px;
       height: 26px;
-      place-items: center;
-      border-radius: 8px 8px 10px 6px;
-      background: #287eb5;
-      color: #fff;
-      font-size: 0.9rem;
     }
 
     .site-home:hover {
-      color: #175c91;
-      transform: translateY(-1px);
+      background: #ffe9a8;
+    }
+
+    .site-home:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #27394a;
+    }
+
+    .site-home:focus-visible {
+      outline: 4px solid #2d7ff9;
+      outline-offset: 2px;
     }
 
     :focus-visible {
@@ -2457,6 +2459,7 @@
       color: #27394A;
       text-align: left;
       max-width: 620px;
+      width: 100%;
       margin-bottom: 16px;
     }
 
@@ -2476,9 +2479,10 @@
       }
 
       .site-home {
-        top: 10px;
-        left: 10px;
-        padding: 6px 10px;
+        top: 12px;
+        left: 12px;
+        width: 44px;
+        height: 44px;
       }
 
       .hint-pill {
@@ -2526,9 +2530,10 @@
 
   <!-- SCHERMATA INIZIALE -->
   <section id="ageScreen" class="relative z-10 w-full max-w-3xl game-shell p-5 sm:p-8 text-center">
-    <a class="site-home" href="/" aria-label="Torna a Parole in gioco">
-      <span class="site-home-mark" aria-hidden="true">↶</span>
-      <span>Parole in gioco</span>
+    <a class="site-home" href="/" title="Indietro" aria-label="Torna alla pagina principale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </svg>
     </a>
     <div class="flex flex-col items-center">
       <div class="lypo-float mb-2">
@@ -2607,10 +2612,8 @@
         L'Archivio delle Coppie Perdute
       </h1>
       <div class="story-intro">
-        <p class="mb-1">Sotto la biblioteca di Lumylla esiste un archivio che conserva coppie di parole e oggetti che
-          hanno senso insieme: chiave e serratura, pioggia e ombrello, dente e spazzolino, lettera e busta.</p>
-        <p>Una mattina le schede si mescolano e <strong>Lypo</strong>, Custode delle Coppie con zainetto, lente e
-          registro, esplora l’archivio con te. <strong>10 livelli</strong> senza fretta!</p>
+        <p class="mb-1">Ciao, sono <strong>Lypo</strong>! Qui ci sono cose che stanno bene insieme, come <strong>pioggia e ombrello</strong> o <strong>dente e spazzolino</strong>.</p>
+        <p>Qualcuno le ha mescolate: aiutami a rimetterle in coppia! Ci sono <strong>10 livelli</strong> da fare <strong>senza fretta</strong>!</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">

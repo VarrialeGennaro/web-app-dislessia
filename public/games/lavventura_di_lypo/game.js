@@ -5199,10 +5199,13 @@
     const has = G().hasSave();
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox' },
-        h('h1', { text: L.T.title }),
+        h('div', { class: 'title-head' },
+          h('a', { class: 'btn round title-back', href: '/', title: L.T.back, 'aria-label': 'Torna alla pagina principale' }, ico('back')),
+          h('h1', { text: L.T.title })
+        ),
         h('p', { class: 'sub', text: L.T.subtitle }),
         h('div', { class: 'menu' },
-          has ? mk(L.T.cont, () => UI.continueGame(), 'primary') : null,
+          has ? mk(L.T.cont, () => UI.continueGame(), 'primary title-continue') : null,
           mk(L.T.newGame, () => (has ? UI.confirmRestart() : UI.askAge()), has ? '' : 'primary'),
           mk(L.T.settings, () => UI.settings()),
           mk('Informazioni', () => UI.about())
@@ -5213,8 +5216,80 @@
     focusFirst(el);
   };
 
+  UI.askRole = () => {
+    UI.closeAll();
+    dlg = null;
+    dq.length = 0;
+    L.Audio.stopVoice();
+    L.mode = 'title';
+    app.classList.add('title');
+    hud.style.display = 'none';
+    L.Audio.music('calm');
+    const parentSvg =
+      '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+      '<path d="M42 41c-4 6-5 11-8 15M48 42c-2 6-2 11-4 16M55 42c2 6 0 12 2 17M61 40c4 6 3 11 7 15" fill="none" stroke="#e85d5d" stroke-width="7" stroke-linecap="round"/>' +
+      '<ellipse cx="52" cy="31" rx="15" ry="14" fill="#e85d5d"/>' +
+      '<circle cx="47" cy="30" r="3.4" fill="#fff"/>' +
+      '<circle cx="57" cy="30" r="3.4" fill="#fff"/>' +
+      '<circle cx="47.5" cy="30.5" r="1.7" fill="#27394a"/>' +
+      '<circle cx="57.5" cy="30.5" r="1.7" fill="#27394a"/>' +
+      '<path d="M47 37q5 3.5 10 0" fill="none" stroke="#8f4937" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M18 50c-5 6-5 12-8 16M24 51c-2 7-2 13-4 18M31 51c2 7 0 13 2 19M37 49c5 6 4 12 9 16" fill="none" stroke="#3979c7" stroke-width="8" stroke-linecap="round"/>' +
+      '<ellipse cx="28" cy="39" rx="16" ry="15" fill="#3979c7"/>' +
+      '<circle cx="22.5" cy="38" r="3.7" fill="#fff"/>' +
+      '<circle cx="33.5" cy="38" r="3.7" fill="#fff"/>' +
+      '<circle cx="23" cy="38.5" r="1.9" fill="#27394a"/>' +
+      '<circle cx="34" cy="38.5" r="1.9" fill="#27394a"/>' +
+      '<path d="M22.5 46q5.5 4 11 0" fill="none" stroke="#1f4f8d" stroke-width="2.3" stroke-linecap="round"/>' +
+      '</svg>';
+    const childSvg =
+      '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+      '<path d="M28 49c-6 6-5 12-10 16M34 51c-3 6-2 12-5 17M40 52v17M46 51c3 6 2 12 5 17M52 49c6 6 5 12 10 16" fill="none" stroke="#ee8a68" stroke-width="7" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="37" rx="18" ry="17" fill="#ee8a68"/>' +
+      '<ellipse cx="29" cy="43" rx="3.5" ry="2" fill="#f7b19a"/>' +
+      '<ellipse cx="51" cy="43" rx="3.5" ry="2" fill="#f7b19a"/>' +
+      '<circle cx="33.5" cy="36" r="4.7" fill="#fff"/>' +
+      '<circle cx="46.5" cy="36" r="4.7" fill="#fff"/>' +
+      '<circle cx="34" cy="36.5" r="2.4" fill="#27394a"/>' +
+      '<circle cx="47" cy="36.5" r="2.4" fill="#27394a"/>' +
+      '<circle cx="33.2" cy="35.5" r="0.9" fill="#fff"/>' +
+      '<circle cx="46.2" cy="35.5" r="0.9" fill="#fff"/>' +
+      '<path d="M35 45q5 4 10 0" fill="none" stroke="#8f4937" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+    const mkCard = (role, label, desc, svg, badgeIcon, fn) =>
+      h('button', {
+        class: 'role-card role-' + role,
+        type: 'button',
+        'aria-label': label + ': ' + desc,
+        on: { click: () => { L.Audio.init(); L.Audio.music('calm'); L.Audio.sfx('click'); fn(); } },
+      },
+        h('div', { class: 'role-avatar ' + role }, h('span', { html: svg }), h('span', { class: 'role-badge' }, ico(badgeIcon))),
+        h('div', { class: 'role-card-copy' }, h('strong', { text: label }), h('span', { class: 'role-desc', text: desc }))
+      );
+    const el = h('div', { class: 'titlescreen' },
+      h('div', { class: 'titlebox wide' },
+        h('div', { class: 'title-head' },
+          h('a', { class: 'btn round title-back', href: '/', title: L.T.back, 'aria-label': 'Torna alla pagina principale' }, ico('back')),
+          h('h1', { text: L.T.title })
+        ),
+        h('p', { class: 'sub', text: 'Chi sta usando il gioco?' }),
+        h('div', { class: 'role-grid' },
+          mkCard('parent', 'Genitori', 'Apri le impostazioni', parentSvg, 'gear', () => { UI.toTitle(); UI.settings(); }),
+          mkCard('child', 'Bambino/a', 'Entra subito nel gioco', childSvg, 'star', () => {
+            UI.closeModal('role');
+            if (G().hasSave()) UI.continueGame();
+            else UI.askAge();
+          })
+        )
+      )
+    );
+    UI.openModal('role', el, { closable: false });
+    focusFirst(el);
+  };
+
   UI.continueGame = () => {
     if (!G().load()) return UI.askAge();
+    UI.closeModal('role');
     UI.closeModal('title');
     UI.start(false);
   };
@@ -5225,6 +5300,7 @@
   };
 
   UI.askAge = () => {
+    UI.closeModal('role');
     UI.closeModal('title');
     const opt = (key) =>
       h('button', { class: 'btn choice big', on: { click: () => { L.Audio.sfx('click'); UI.askDifficulty(key); } } }, h('strong', { text: L.AGES[key].label }));
@@ -6237,7 +6313,7 @@
     L.Input.init(L.$('#stage'));
     L.World.init();
     L.Game.applySettings();
-    L.UI.toTitle();
+    L.UI.askRole();
 
     let last = performance.now();
     let lastDraw = 0;

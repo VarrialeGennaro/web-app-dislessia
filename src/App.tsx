@@ -114,7 +114,7 @@ const games: Game[] = [
         title: "Rime tra le bolle",
         description: "Gioca con i suoni e trova le parole che fanno rima.",
         label: "Gioca ora",
-        href: "/games/05/index.html",
+        href: "/games/rime_tra_le_bolle/index.html",
         icon: Music2,
         accent: "blue",
         available: true,
@@ -124,7 +124,7 @@ const games: Game[] = [
         title: "Coppie di parole",
         description: "Gira le carte e abbina le parole che vanno insieme.",
         label: "Gioca ora",
-        href: "/games/06/index.html",
+        href: "/games/coppie_perdute/index.html",
         icon: Copy,
         accent: "green",
         available: true,
@@ -302,7 +302,7 @@ function App() {
                         </span>
                         <span className="brand-copy">
                             <strong>Il Regno</strong>
-                            <strong>di Lumilla</strong>
+                            <strong>di Lumylla</strong>
                         </span>
                     </a>
 
@@ -380,7 +380,7 @@ function App() {
                         </p>
                         <a
                             className="primary-button"
-                            href="/games/game1/index.html"
+                            href="/games/lavventura_di_lypo/index.html"
                             aria-label="Apri il gioco principale Lumylla"
                         >
                             <Play size={20} fill="currentColor" />

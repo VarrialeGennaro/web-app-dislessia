@@ -1,0 +1,82 @@
+/* Fondale marino condiviso: stesso linguaggio visivo dei giochi 01 e 02. */
+body {
+  background: linear-gradient(145deg, #c9edf3 0%, #5faabd 48%, #287eb5 100%) !important;
+  background-attachment: fixed !important;
+  overflow-x: hidden;
+}
+
+.topbar,
+.panel {
+  position: relative;
+  z-index: 1;
+}
+
+.light-rays,
+.bubble-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.light-ray {
+  position: absolute;
+  top: -10%;
+  width: 140px;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 75%);
+  transform: rotate(16deg);
+  filter: blur(2px);
+}
+
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65), rgba(175, 200, 221, 0.18));
+  animation: sharedBubbleFloat linear infinite;
+}
+
+@keyframes sharedBubbleFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.ocean-decor {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: 120px;
+  pointer-events: none;
+}
+
+body.calm-bg {
+  background: linear-gradient(180deg, #e8eef2 0%, #dce6ec 100%) !important;
+}
+
+body.calm-bg .ocean-decor,
+body.calm-bg .bubble-layer,
+body.calm-bg .light-rays,
+body.reduced-motion .bubble-layer {
+  display: none !important;
+}

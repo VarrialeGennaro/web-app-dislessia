@@ -589,9 +589,31 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../shared-ocean-background.css" />
 </head>
 
 <body>
+  <div class="light-rays" aria-hidden="true">
+    <div class="light-ray" style="left:10%;width:120px;"></div>
+    <div class="light-ray" style="left:38%;width:180px;"></div>
+    <div class="light-ray" style="left:72%;width:140px;"></div>
+  </div>
+  <div class="bubble-layer" aria-hidden="true">
+    <span class="bubble" style="left:8%;width:18px;height:18px;animation-duration:12s;animation-delay:-3s;"></span>
+    <span class="bubble" style="left:18%;width:10px;height:10px;animation-duration:15s;animation-delay:-10s;"></span>
+    <span class="bubble" style="left:31%;width:24px;height:24px;animation-duration:17s;animation-delay:-7s;"></span>
+    <span class="bubble" style="left:44%;width:13px;height:13px;animation-duration:11s;animation-delay:-6s;"></span>
+    <span class="bubble" style="left:57%;width:20px;height:20px;animation-duration:16s;animation-delay:-13s;"></span>
+    <span class="bubble" style="left:69%;width:11px;height:11px;animation-duration:13s;animation-delay:-4s;"></span>
+    <span class="bubble" style="left:81%;width:22px;height:22px;animation-duration:18s;animation-delay:-12s;"></span>
+    <span class="bubble" style="left:92%;width:14px;height:14px;animation-duration:14s;animation-delay:-8s;"></span>
+  </div>
+  <svg class="ocean-decor" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,110 Q150,70 300,105 T600,95 T900,110 T1200,90 L1200,140 L0,140 Z" fill="#0d2a3d" opacity="0.85"></path>
+    <path d="M0,122 Q200,95 420,120 T840,112 T1200,118 L1200,140 L0,140 Z" fill="#091f2e" opacity="0.95"></path>
+    <circle cx="95" cy="112" r="24" fill="#EE8A68" opacity="0.35"></circle>
+    <circle cx="1110" cy="108" r="28" fill="#3E8E9A" opacity="0.35"></circle>
+  </svg>
   <header class="topbar">
     <a class="site-home" href="/" title="Indietro" aria-label="Torna alla pagina principale">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

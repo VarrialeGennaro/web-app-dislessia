@@ -4627,7 +4627,7 @@
 
   // ---- Pila di finestre (modali) ----
   const stack = [];
-  let screens, hud, app, musicB;
+  let screens, hud, app, musicB, gameBackB;
   let fading = 0;
   UI.modalOpen = () => stack.length > 0 || fading > 0;
   UI.isOpen = (n) => stack.some((m) => m.name === n);
@@ -5014,7 +5014,7 @@
     const card = h(
       'div',
       { class: 'card win ' + (extraCls || ''), role: 'dialog', 'aria-label': title },
-      h('div', { class: 'winhead' }, h('h2', { text: title }), h('button', { class: 'btn round', 'aria-label': 'Chiudi', on: { click: closeFn } }, ico('close'))),
+      h('div', { class: 'winhead' }, h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: closeFn } }, ico('back')), h('h2', { text: title })),
       h('div', { class: 'winbody' }, body)
     );
     return h('div', { class: 'dim' }, card);
@@ -5104,25 +5104,27 @@
     sel.value = G().settings[key];
     return h('label', { class: 'row' }, h('span', { class: 'lab', text: label }), sel);
   };
-  UI.settings = () => {
+  UI.settings = (onSave) => {
     const pct = (v) => Math.round(v * 100) + '%';
+    const group = (title, items) => h('section', { class: 'settings-group' }, h('h3', { text: title }), items);
     const body = h('div', { class: 'settings' },
-      h('h3', { text: 'Suoni' }),
-      slider('Musica', 'music', 0, 1, 0.05, pct),
-      toggle('Disattiva la musica', 'musicMuted'),
-      slider('Voce', 'voice', 0, 1, 0.05, pct),
-      slider('Effetti', 'sfx', 0, 1, 0.05, pct),
-      slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×'),
-      h('button', { class: 'btn', on: { click: () => { L.Audio.init(); L.Audio.speak('Ciao! Così suona la mia voce.', 'tarta'); } } }, ico('speaker'), h('span', { text: 'Prova la voce' })),
-      L.Audio.supported ? null : h('p', { class: 'muted', text: 'Questo dispositivo non ha una voce italiana: i testi restano sempre scritti.' }),
-      h('h3', { text: 'Lettura' }),
-      toggle('Mostra i testi mentre la voce parla', 'subtitles'),
-      toggle('Leggi i testi ad alta voce da solo', 'autoRead'),
-      toggle('Ingrandisci la parola che viene letta', 'highlight'),
-      select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']]),
-      select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']]),
-      h('h3', { text: 'Gioco' }),
-      toggle('Mostra le frecce che indicano dove andare', 'guide')
+      group('Suoni', [
+        slider('Musica', 'music', 0, 1, 0.05, pct),
+        toggle('Disattiva la musica', 'musicMuted'),
+        slider('Voce', 'voice', 0, 1, 0.05, pct),
+        slider('Effetti', 'sfx', 0, 1, 0.05, pct),
+        slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×'),
+        h('button', { class: 'btn', on: { click: () => { L.Audio.init(); L.Audio.speak('Ciao! Così suona la mia voce.', 'tarta'); } } }, ico('speaker'), h('span', { text: 'Prova la voce' })),
+        L.Audio.supported ? null : h('p', { class: 'muted', text: 'Questo dispositivo non ha una voce italiana: i testi restano sempre scritti.' }),
+      ]),
+      group('Lettura', [
+        toggle('Mostra i testi mentre la voce parla', 'subtitles'),
+        toggle('Leggi i testi ad alta voce da solo', 'autoRead'),
+        toggle('Ingrandisci la parola che viene letta', 'highlight'),
+        select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']]),
+        select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']]),
+      ]),
+      group('Gioco', [toggle('Mostra le frecce che indicano dove andare', 'guide')])
     );
     if (G().state) {
       const row = h('div', { class: 'levels' });
@@ -5134,12 +5136,22 @@
         });
       };
       draw();
-      body.appendChild(h('h3', { text: 'Difficoltà' }));
-      body.appendChild(h('p', { class: 'muted', text: 'Puoi cambiarla quando vuoi, senza perdere i progressi.' }));
-      body.appendChild(row);
+      body.appendChild(h('section', { class: 'settings-group settings-wide' },
+        h('h3', { text: 'Difficoltà' }),
+        h('p', { class: 'muted', text: 'Puoi cambiarla quando vuoi, senza perdere i progressi.' }),
+        row
+      ));
     }
-    if (!L.store.persistent) body.appendChild(h('p', { class: 'muted', text: 'Attenzione: in questo browser i salvataggi non possono essere conservati dopo la chiusura.' }));
-    const el = windowCard('Impostazioni', body, () => UI.closeModal('settings'));
+    if (!L.store.persistent) body.appendChild(h('p', { class: 'muted settings-wide', text: 'Attenzione: in questo browser i salvataggi non possono essere conservati dopo la chiusura.' }));
+    if (onSave) {
+      body.appendChild(
+        h('button', { class: 'btn primary big settings-save', on: { click: () => { UI.closeModal('settings'); onSave(); } } },
+          ico('check'),
+          h('span', { text: 'Salva' })
+        )
+      );
+    }
+    const el = windowCard('Impostazioni', body, () => UI.closeModal('settings'), 'settings-card');
     UI.openModal('settings', el);
     focusFirst(el);
   };
@@ -5194,6 +5206,7 @@
     L.mode = 'title';
     app.classList.add('title');
     hud.style.display = 'none';
+    if (gameBackB) gameBackB.style.display = 'none';
     L.Audio.music('calm');
     const mk = (label, fn, cls) => h('button', { class: 'btn big ' + (cls || ''), on: { click: () => { L.Audio.init(); L.Audio.music('calm'); L.Audio.sfx('click'); fn(); } } }, h('span', { text: label }));
     const has = G().hasSave();
@@ -5224,6 +5237,7 @@
     L.mode = 'title';
     app.classList.add('title');
     hud.style.display = 'none';
+    if (gameBackB) gameBackB.style.display = 'none';
     L.Audio.music('calm');
     const parentSvg =
       '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
@@ -5274,7 +5288,7 @@
         ),
         h('p', { class: 'sub', text: 'Chi sta usando il gioco?' }),
         h('div', { class: 'role-grid' },
-          mkCard('parent', 'Genitori', 'Apri le impostazioni', parentSvg, 'gear', () => { UI.toTitle(); UI.settings(); }),
+          mkCard('parent', 'Genitori', 'Apri le impostazioni', parentSvg, 'gear', () => UI.settings(() => UI.askAge(true))),
           mkCard('child', 'Bambino/a', 'Entra subito nel gioco', childSvg, 'star', () => {
             UI.closeModal('role');
             if (G().hasSave()) UI.continueGame();
@@ -5299,16 +5313,24 @@
     focusFirst(el);
   };
 
-  UI.askAge = () => {
+  UI.askAge = (startAfterChoice) => {
     UI.closeModal('role');
     UI.closeModal('title');
     const opt = (key) =>
-      h('button', { class: 'btn choice big', on: { click: () => { L.Audio.sfx('click'); UI.askDifficulty(key); } } }, h('strong', { text: L.AGES[key].label }));
+      h('button', { class: 'btn choice big', on: { click: () => {
+        L.Audio.sfx('click');
+        if (!startAfterChoice) return UI.askDifficulty(key);
+        G().newGame(key, L.AGES[key].level);
+        UI.closeModal('age');
+        UI.start(true);
+      } } }, h('strong', { text: L.AGES[key].label }));
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox' },
-        h('h1', { class: 'q', text: L.T.ageQ }),
-        h('div', { class: 'choices' }, opt('a67'), opt('a810')),
-        h('button', { class: 'btn', on: { click: () => { UI.closeModal('age'); UI.toTitle(); } } }, ico('back'), h('span', { text: L.T.back }))
+        h('div', { class: 'title-head' },
+          h('button', { class: 'btn round title-back', 'aria-label': 'Torna indietro', on: { click: () => { UI.closeModal('age'); UI.askRole(); } } }, ico('back')),
+          h('h1', { class: 'q', text: L.T.ageQ })
+        ),
+        h('div', { class: 'choices' }, opt('a67'), opt('a810'))
       )
     );
     UI.openModal('age', el, { closable: false });
@@ -5324,10 +5346,12 @@
     };
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox wide' },
-        h('h1', { class: 'q', text: L.T.diffQ }),
+        h('div', { class: 'title-head' },
+          h('button', { class: 'btn round title-back', 'aria-label': 'Torna indietro', on: { click: () => { UI.closeModal('diff'); UI.askAge(); } } }, ico('back')),
+          h('h1', { class: 'q', text: L.T.diffQ })
+        ),
         h('p', { class: 'sub', text: L.T.diffNote }),
-        h('div', { class: 'choices col' }, L.LEVELS.map(card)),
-        h('button', { class: 'btn', on: { click: () => { UI.closeModal('diff'); UI.askAge(); } } }, ico('back'), h('span', { text: L.T.back }))
+        h('div', { class: 'choices col' }, L.LEVELS.map(card))
       )
     );
     UI.openModal('diff', el, { closable: false });
@@ -5338,6 +5362,7 @@
     L.mode = 'game';
     app.classList.remove('title');
     hud.style.display = '';
+    if (gameBackB) gameBackB.style.display = '';
     G().applySettings();
     buildHud();
     const s = G().state;
@@ -5354,7 +5379,14 @@
     screens = L.$('#screens');
     hud = L.$('#hud');
     musicB = h('button', { class: 'btn round global-music', on: { click: toggleMusic } });
-    app.appendChild(musicB);
+    gameBackB = h('button', {
+      class: 'btn round global-game-back',
+      'aria-label': 'Torna indietro',
+      title: 'Torna indietro',
+      on: { click: () => { G().save(); UI.askRole(); } },
+    }, ico('back'));
+    gameBackB.style.display = 'none';
+    app.append(musicB, gameBackB);
     refreshMusicButton();
   };
 })();
@@ -5477,7 +5509,12 @@
     const instr = h('p', { class: 'pz-instr', text: def.instruction });
     const readBtn = h('button', { class: 'btn round', 'aria-label': 'Ascolta le istruzioni', on: { click: () => sp(def.context + ' ' + def.instruction, def.speaker) } }, ico('speaker'));
     const card = h('div', { class: 'card pz', role: 'dialog', 'aria-label': def.title },
-      h('div', { class: 'pz-head' }, h('img', { class: 'portrait', src: L.Icons.portrait(def.speaker), alt: '' }), h('h2', { text: def.title }), readBtn),
+      h('div', { class: 'pz-head' },
+        h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: () => { stopRead(); L.Audio.stopVoice(); L.UI.closeModal('puzzle'); } } }, ico('back')),
+        h('img', { class: 'portrait', src: L.Icons.portrait(def.speaker), alt: '' }),
+        h('h2', { text: def.title }),
+        readBtn
+      ),
       intro, instr, content, msgEl, foot);
     const el = h('div', { class: 'dim' }, card);
     L.UI.openModal('puzzle', el, { onClose: () => { stopRead(); L.Audio.stopVoice(); } });
@@ -6106,7 +6143,7 @@
   WS.open = () => {
     const body = h('div', { class: 'ws' });
     const card = h('div', { class: 'card win ws-card', role: 'dialog', 'aria-label': 'Officina' },
-      h('div', { class: 'winhead' }, h('h2', { text: 'Officina' }), h('button', { class: 'btn round', 'aria-label': 'Esci', on: { click: () => close() } }, ico('close'))),
+      h('div', { class: 'winhead' }, h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: () => close() } }, ico('back')), h('h2', { text: 'Officina' })),
       h('div', { class: 'winbody' }, body));
     const el = h('div', { class: 'dim' }, card);
     let timers = [];

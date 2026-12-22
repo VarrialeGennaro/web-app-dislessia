@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rime di conchiglia — Il Regno di Lumylla</title>
+  <link rel="stylesheet" href="../../fonts/fonts.css" />
+  <style>
+    :root {
+      --cream: #F6EAD2;
+      --peach: #F7D4BC;
+      --pearl: #E4E7EB;
+      --powder: #AFC8DD;
+      --ink: #27394A;
+      --deep: #1F4A5E;
+      --teal: #3E8E9A;
+      --coral: #EE8A68;
+      --gold: #F2C14E;
+      --card: #FBF4E4;
+      --line: #D9C9A8;
+      --fs: 18px;
+      --body-font: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--body-font);
+      font-size: var(--fs);
+      line-height: 1.5;
+      color: var(--ink);
+      background: linear-gradient(180deg, #4fa4b3 0%, #2d7c8f 45%, #1f5668 100%);
+      transition: background 0.3s ease;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    body.calm-bg {
+      background: linear-gradient(180deg, #E8EEF2 0%, #DCE6EC 100%);
+    }
+
+    body.large-text {
+      --fs: 21px;
+    }
+
+    body.font-lexend {
+      --body-font: "Lexend", system-ui, sans-serif;
+    }
+
+    body.font-atkinson {
+      --body-font: "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    body.font-andika {
+      --body-font: "Andika", system-ui, sans-serif;
+    }
+
+    body.reduced-motion * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #bc670e;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      width: min(860px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .site-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .site-home-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 8px 8px 10px 6px;
+      background: #287eb5;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .site-home:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--coral);
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn.green {
+      background: #55A86A;
+      color: #fff;
+    }
+
+    .btn.round {
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .btn.small {
+      width: 40px;
+      min-height: 40px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .panel {
+      width: min(820px, 100%);
+      background: var(--card);
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 0 rgba(31, 74, 94, 0.48);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .portrait {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background: var(--powder);
+      flex: none;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      color: var(--deep);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+    }
+
+    .sub {
+      margin: 4px 0 0;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .level-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      padding: 16px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .level-card:hover {
+      background: #FFF7DF;
+      transform: translateY(-2px);
+    }
+
+    .level-card strong {
+      font-size: 1.15rem;
+      color: var(--deep);
+    }
+
+    .level-card span {
+      font-size: 0.9rem;
+      color: #4f6373;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .odd-round {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: #DFF1F4;
+      border: 2px solid var(--teal);
+      font-weight: 700;
+      color: var(--deep);
+      font-size: 0.92rem;
+    }
+
+    .instr {
+      margin: 0 0 12px;
+      font-weight: 600;
+      color: var(--deep);
+    }
+
+    .verses {
+      position: relative;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 62px 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .verse {
+      margin: 3px 0;
+      font-size: clamp(1.12rem, 2.8vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .verses > .btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+    }
+
+    .rw {
+      display: inline-block;
+      white-space: nowrap;
+      text-align: center;
+      transform-origin: 50% 70%;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .rw::after {
+      content: attr(data-t);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 700;
+      font-size: 1.08em;
+    }
+
+    .rw.on {
+      transform: scale(1.08);
+      font-weight: 700;
+      color: #0b2233;
+    }
+
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .oddc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .oddbtn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 8px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s;
+    }
+
+    .oddbtn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #FFFDF7;
+    }
+
+    .oddbtn .em {
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+
+    .oddbtn .ow {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .oddc.ok .oddbtn {
+      background: #DDF3E4;
+      border-color: #2F7F57;
+      box-shadow: none;
+    }
+
+    .oddc.dis .oddbtn {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    .oddc.gone {
+      opacity: 0.25;
+    }
+
+    .msg {
+      min-height: 1.8em;
+      font-weight: 700;
+      margin: 6px 0 12px;
+    }
+
+    .msg.ok {
+      color: #246A28;
+    }
+
+    .msg.soft {
+      color: #9A5A1E;
+    }
+
+    .msg.hint {
+      color: var(--deep);
+      background: #E6F2F5;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .controls-left,
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 46, 62, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--card);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 10px 0 rgba(20, 46, 62, 0.45);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(39, 57, 74, 0.14);
+    }
+
+    .setting-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .setting-select {
+      padding: 6px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .toggle-btn {
+      min-width: 76px;
+      min-height: 38px;
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background: #E4E7EB;
+      font-weight: 700;
+    }
+
+    .toggle-btn.on {
+      background: #55A86A;
+      color: #fff;
+    }
+
+    @media (max-width: 560px) {
+      .panel {
+        padding: 16px;
+      }
+
+      .hero-head {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .odd-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="site-home" href="../../index.html">
+      <span class="site-home-mark" aria-hidden="true">L</span>
+      <span>Torna a Lumylla</span>
+    </a>
+    <button id="settingsBtn" type="button" class="btn" aria-label="Impostazioni">
+      <span aria-hidden="true">⚙️</span>
+      <span>Impostazioni</span>
+    </button>
+  </header>
+
+  <!-- SCHERMATA DI SCELTA LIVELLO -->
+  <main id="levelScreen" class="panel">
+    <div class="hero-head">
+      <img id="rioPortraitMenu" class="portrait" alt="Rio il cavalluccio marino" />
+      <div>
+        <h1>Le conchiglie che cantano</h1>
+        <p class="sub">Rime di conchiglia con Rio</p>
+      </div>
+    </div>
+    <p>
+      Sulla spiaggia Rio ha trovato delle conchiglie che cantano filastrocche, ma hanno dimenticato l’ultima parola
+      di ogni rima. Scegli la parola che finisce con lo stesso suono della riga sopra!
+    </p>
+    <div class="levels-grid">
+      <button type="button" class="level-card" data-level="esploratore">
+        <span class="level-badge">2 filastrocche · 3 scelte</span>
+        <strong>Esploratore</strong>
+        <span>Con più calma e meno carte tra cui scegliere.</span>
+      </button>
+      <button type="button" class="level-card" data-level="avventuriero">
+        <span class="level-badge">3 filastrocche · 4 scelte</span>
+        <strong>Avventuriero</strong>
+        <span>Un percorso equilibrato tra rime classiche.</span>
+      </button>
+      <button type="button" class="level-card" data-level="maestro">
+        <span class="level-badge">3 filastrocche · 4 scelte</span>
+        <strong>Maestro dell’avventura</strong>
+        <span>Filastrocche più ricche e parole nuove.</span>
+      </button>
+      <button type="button" class="level-card" data-level="tutte">
+        <span class="level-badge">Tutte e 7 le filastrocche</span>
+        <strong>Tutte le conchiglie</strong>
+        <span>Gioca tutte le filastrocche di Rio una dopo l’altra.</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- SCHERMATA DI GIOCO -->
+  <main id="gameScreen" class="panel hidden">
+    <div class="hero-head">
+      <img id="rioPortraitGame" class="portrait" alt="Rio il cavalluccio marino" />
+      <div style="flex: 1;">
+        <h1>Le conchiglie che cantano</h1>
+        <p class="sub" id="levelLabel">Livello</p>
+      </div>
+      <div id="roundBadge" class="odd-round">Filastrocca 1 di 3</div>
+    </div>
+
+    <p class="instr">
+      Tocca la parola che completa la filastrocca. Con l’altoparlante puoi ascoltare ogni parola.
+    </p>
+
+    <div class="verses">
+      <p id="verse1" class="verse"></p>
+      <p id="verse2" class="verse"></p>
+      <button id="readVersesBtn" type="button" class="btn round small" aria-label="Ascolta la filastrocca">🔊</button>
+    </div>
+
+    <div id="cardsGrid" class="odd-grid"></div>
+    <div id="feedbackMsg" class="msg" aria-live="polite"></div>
+
+    <div class="controls">
+      <div class="controls-left">
+        <button id="changeLevelBtn" type="button" class="btn">← Livelli</button>
+        <button id="hintBtn" type="button" class="btn">💡 Aiuto</button>
+      </div>
+      <div class="controls-right">
+        <button id="listenSolvedBtn" type="button" class="btn hidden">🔊 Ascolta la filastrocca</button>
+        <button id="nextBtn" type="button" class="btn primary hidden">Avanti →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODALE IMPOSTAZIONI -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Impostazioni">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2>Impostazioni</h2>
+        <button id="closeSettingsBtn" type="button" class="btn round" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Sfondo calmo</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Sfondo neutro per affaticare meno gli occhi</div>
+        </div>
+        <button id="toggleCalm" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Testo grande</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Aumenta la grandezza delle parole</div>
+        </div>
+        <button id="toggleLarge" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Audio e voce</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Suoni e lettura automatica ad alta voce</div>
+        </div>
+        <button id="toggleAudio" type="button" class="toggle-btn on" aria-pressed="true">On</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Animazioni ridotte</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Meno movimenti sullo schermo</div>
+        </div>
+        <button id="toggleMotion" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <label for="fontSelect"><strong>Carattere</strong></label>
+        <select id="fontSelect" class="setting-select">
+          <option value="lexend">Lexend</option>
+          <option value="atkinson">Atkinson Hyperlegible</option>
+          <option value="andika">Andika</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="rateRange"><strong>Velocità voce</strong> (<span id="rateVal">0.85×</span>)</label>
+        <input id="rateRange" type="range" min="0.6" max="1.2" step="0.05" value="0.85" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE VITTORIA -->
+  <div id="victoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Vittoria">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:3rem; margin-bottom:6px;">🐚✨</div>
+      <h2>Che belle rime!</h2>
+      <p style="margin:10px 0 18px;">
+        Ora le conchiglie cantano di nuovo! Con te le parole trovano sempre il loro posto.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button id="playAgainBtn" type="button" class="btn green">Gioca di nuovo</button>
+        <button id="victoryLevelsBtn" type="button" class="btn">Cambia livello</button>
+        <a class="btn primary" href="../../index.html" style="text-decoration:none;">Torna a Lumylla</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RHYME_ROUNDS = {
+        cane: { v1: 'Il bimbo dà al suo cane', v2: 'un pezzettino di', pair: 'cane', end: 'ane', ans: { w: 'pane', e: '🍞' }, others: [{ w: 'latte', e: '🥛' }, { w: 'pesce', e: '🐟' }, { w: 'mela', e: '🍎' }] },
+        luna: { v1: 'Sulla sabbia c’è una duna,', v2: 'e di notte spunta la', pair: 'duna', end: 'una', ans: { w: 'luna', e: '🌙' }, others: [{ w: 'sole', e: '☀️' }, { w: 'stella', e: '⭐' }, { w: 'vento', e: '💨' }] },
+        mela: { v1: 'Sul tavolo c’è una candela,', v2: 'accanto c’è una', pair: 'candela', end: 'ela', ans: { w: 'mela', e: '🍎' }, others: [{ w: 'pera', e: '🍐' }, { w: 'uva', e: '🍇' }, { w: 'torta', e: '🎂' }] },
+        sole: { v1: 'Nel prato nascono le viole,', v2: 'e in alto brilla il', pair: 'viole', end: 'ole', ans: { w: 'sole', e: '☀️' }, others: [{ w: 'luna', e: '🌙' }, { w: 'stella', e: '⭐' }, { w: 'vento', e: '💨' }] },
+        cuore: { v1: 'Ti regalo un bel fiore,', v2: 'con tutto il mio', pair: 'fiore', end: 'ore', ans: { w: 'cuore', e: '❤️' }, others: [{ w: 'mano', e: '✋' }, { w: 'libro', e: '📖' }, { w: 'pesce', e: '🐟' }] },
+        famiglia: { v1: 'Una piccola conchiglia', v2: 'è la casa di una', pair: 'conchiglia', end: 'iglia', ans: { w: 'famiglia', e: '👪' }, others: [{ w: 'sabbia', e: '🏖️' }, { w: 'polpo', e: '🐙' }, { w: 'pesce', e: '🐟' }] },
+        cavallo: { v1: 'Rio sta vicino al corallo,', v2: 'ma non è un grande', pair: 'corallo', end: 'allo', ans: { w: 'cavallo', e: '🐴' }, others: [{ w: 'polpo', e: '🐙' }, { w: 'granchio', e: '🦀' }, { w: 'pesce', e: '🐟' }] },
+      };
+
+      const BY_LEVEL = {
+        esploratore: { label: 'Esploratore', ids: ['cane', 'luna'], cards: 3 },
+        avventuriero: { label: 'Avventuriero', ids: ['cane', 'mela', 'sole'], cards: 4 },
+        maestro: { label: 'Maestro dell’avventura', ids: ['cuore', 'famiglia', 'cavallo'], cards: 4 },
+        tutte: { label: 'Tutte le conchiglie', ids: ['cane', 'luna', 'mela', 'sole', 'cuore', 'famiglia', 'cavallo'], cards: 4 },
+      };
+
+      // Ritratto di Rio (stesso disegno vettoriale del gioco completo, centrato e ritagliato nel cerchio)
+      function makeRioPortrait() {
+        const cv = document.createElement('canvas');
+        cv.width = 168;
+        cv.height = 168;
+        const c = cv.getContext('2d');
+        c.scale(2, 2);
+        c.fillStyle = 'rgba(175,200,221,.35)';
+        c.beginPath();
+        c.arc(42, 42, 42, 0, Math.PI * 2);
+        c.fill();
+        c.save();
+        c.beginPath();
+        c.arc(42, 42, 42, 0, Math.PI * 2);
+        c.clip();
+        c.translate(34, 44);
+        c.scale(1.5, 1.5);
+        drawSeahorse(c, -12, 97.4);
+        c.restore();
+        return cv.toDataURL('image/png');
+      }
+
+      function ell(c, x, y, rx, ry, fill) {
+        c.beginPath();
+        c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+        c.fillStyle = fill;
+        c.fill();
+      }
+
+      function drawSeahorse(c, x, y) {
+        const t = 0.3;
+        const hover = 8 + Math.sin(t * 1.7) * 3;
+        c.save();
+        c.translate(x, y - hover);
+        c.lineCap = 'round';
+        const pts = [[10, -88], [5, -76], [0, -62], [5, -48], [8, -34], [2, -20], [-8, -13], [-13, -4], [-7, 3]];
+        const sw = (i) => Math.sin(t * 2 + i * 0.6) * (i * 0.5);
+        c.save();
+        c.translate(-8, -56 + sw(3));
+        c.fillStyle = 'rgba(255,214,120,.85)';
+        c.beginPath();
+        c.moveTo(0, -12);
+        c.quadraticCurveTo(-22, 0, 0, 14);
+        c.closePath();
+        c.fill();
+        c.restore();
+        for (let i = 0; i < pts.length - 1; i++) {
+          for (let k = 0; k <= 4; k++) {
+            const u = k / 5;
+            const px = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u + sw(i + u);
+            const py = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u;
+            const r = Math.max(3, 12 - (i + u) * 1.25);
+            ell(c, px, py, r, r, i < 5 ? '#F2B84B' : '#E9A23B');
+          }
+        }
+        c.save();
+        c.translate(12, -88);
+        c.rotate(0.08);
+        ell(c, 0, 0, 12, 11, '#F2B84B');
+        ell(c, 13, 3, 11, 4, '#F2B84B');
+        ell(c, 4, -3, 3.6, 3.8, '#FFFFFF');
+        ell(c, 5, -3, 1.8, 2, '#2B2A3A');
+        c.strokeStyle = '#8A4A22';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(11, 6, 3, 0.1 * Math.PI, 0.9 * Math.PI);
+        c.stroke();
+        [-8, -3, 2].forEach((k) => ell(c, k, -11, 2.4, 3.2, '#E08A32'));
+        c.restore();
+        c.restore();
+      }
+
+      const rioSrc = makeRioPortrait();
+      document.getElementById('rioPortraitMenu').src = rioSrc;
+      document.getElementById('rioPortraitGame').src = rioSrc;
+
+      // Audio Web Audio (suoni gentili) + Web Speech API
+      let audioCtx = null;
+      function sfx(kind) {
+        if (!prefs.audio) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t = audioCtx.currentTime;
+          const play = (freq, start, dur, vol) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.linearRampToValueAtTime(vol, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(start);
+            o.stop(start + dur + 0.02);
+          };
+          if (kind === 'ok') {
+            play(523.25, t, 0.14, 0.12);
+            play(659.25, t + 0.09, 0.18, 0.14);
+            play(783.99, t + 0.18, 0.25, 0.14);
+          } else {
+            play(310, t, 0.16, 0.08);
+          }
+        } catch (e) {}
+      }
+
+      const supportedSpeech = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+      let activeRead = null;
+
+      function stopVoice() {
+        if (activeRead) {
+          activeRead.clear();
+          activeRead = null;
+        }
+        if (supportedSpeech) {
+          try { speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function pickItalianVoice() {
+        if (!supportedSpeech) return null;
+        const vs = speechSynthesis.getVoices();
+        return vs.find((v) => v.lang && v.lang.toLowerCase().startsWith('it')) || null;
+      }
+
+      function speak(text, opts = {}) {
+        if (!prefs.audio || !supportedSpeech) {
+          if (opts.onend) setTimeout(opts.onend, 0);
+          return;
+        }
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const v = pickItalianVoice();
+          if (v) u.voice = v;
+          u.lang = 'it-IT';
+          u.pitch = 1.25;
+          u.rate = opts.rate || prefs.voiceRate;
+          if (opts.onboundary) u.onboundary = opts.onboundary;
+          if (opts.onend) u.onend = opts.onend;
+          speechSynthesis.speak(u);
+        } catch (e) {
+          if (opts.onend) opts.onend();
+        }
+      }
+
+      function readAloud(el, txt) {
+        const words = [];
+        const re = /\S+/g;
+        let m;
+        while ((m = re.exec(txt))) words.push({ s: m.index, e: re.lastIndex });
+        const groups = [];
+        let cur = [];
+        const closes = (w) => /[.!?;:,…](?:["'»”’\)\]]*)$/.test(w);
+        words.forEach((w) => {
+          cur.push(w);
+          if (cur.length === 3 || closes(txt.slice(w.s, w.e))) {
+            groups.push(cur);
+            cur = [];
+          }
+        });
+        if (cur.length) groups.push(cur);
+
+        el.innerHTML = '';
+        let cursor = 0;
+        const spoken = groups.map((g) => {
+          const first = g[0];
+          const last = g[g.length - 1];
+          if (first.s > cursor) el.appendChild(document.createTextNode(txt.slice(cursor, first.s)));
+          const span = document.createElement('span');
+          span.className = 'rw';
+          const part = txt.slice(first.s, last.e);
+          span.setAttribute('data-t', part);
+          span.textContent = part;
+          el.appendChild(span);
+          cursor = last.e;
+          return { start: first.s, end: last.e, el: span };
+        });
+        if (cursor < txt.length) el.appendChild(document.createTextNode(txt.slice(cursor)));
+
+        let active = null;
+        let timer = 0;
+        const clear = () => {
+          clearTimeout(timer);
+          if (active) active.classList.remove('on');
+          active = null;
+        };
+        const mark = (b) => {
+          const at = b.charIndex || 0;
+          const next = spoken.find((g) => (at >= g.start && at < g.end) || g.start >= at);
+          if (!next || next.el === active) return;
+          if (active) active.classList.remove('on');
+          active = next.el;
+          active.classList.add('on');
+        };
+        const finish = () => {
+          timer = setTimeout(clear, 350);
+        };
+        return { mark, clear, finish };
+      }
+
+      function readElements(els) {
+        stopVoice();
+        const list = els.filter((el) => el && el.textContent);
+        const playAt = (idx) => {
+          if (idx >= list.length) {
+            activeRead = null;
+            return;
+          }
+          const el = list[idx];
+          const txt = el.textContent;
+          const ctrl = readAloud(el, txt);
+          activeRead = ctrl;
+          speak(txt, {
+            onboundary: (b) => ctrl.mark(b),
+            onend: () => {
+              ctrl.finish();
+              if (activeRead === ctrl) playAt(idx + 1);
+            },
+          });
+        };
+        playAt(0);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Preferenze condivise con il sito principale
+      const GLOBAL_KEY = 'lumilla-accessibility-preferences';
+      const LOCAL_KEY = 'lumylla_rime_conchiglia_prefs_v1';
+      let prefs = { calmBg: false, largeText: false, audio: true, reducedMotion: false, font: 'lexend', voiceRate: 0.85 };
+
+      try {
+        const g = JSON.parse(localStorage.getItem(GLOBAL_KEY) || '{}');
+        if (g.font && ['lexend', 'atkinson', 'andika'].includes(g.font)) prefs.font = g.font;
+        if (g.textSize === 'large') prefs.largeText = true;
+        const l = JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
+        prefs = Object.assign(prefs, l);
+      } catch (e) {}
+
+      function savePrefs() {
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      function applyPrefs() {
+        document.body.classList.toggle('calm-bg', !!prefs.calmBg);
+        document.body.classList.toggle('large-text', !!prefs.largeText);
+        document.body.classList.toggle('reduced-motion', !!prefs.reducedMotion);
+        document.body.classList.remove('font-lexend', 'font-atkinson', 'font-andika');
+        document.body.classList.add('font-' + prefs.font);
+
+        const setToggle = (id, val) => {
+          const el = document.getElementById(id);
+          el.classList.toggle('on', !!val);
+          el.setAttribute('aria-pressed', val ? 'true' : 'false');
+          el.textContent = val ? 'On' : 'Off';
+        };
+        setToggle('toggleCalm', prefs.calmBg);
+        setToggle('toggleLarge', prefs.largeText);
+        setToggle('toggleAudio', prefs.audio);
+        setToggle('toggleMotion', prefs.reducedMotion);
+        document.getElementById('fontSelect').value = prefs.font;
+        document.getElementById('rateRange').value = String(prefs.voiceRate);
+        document.getElementById('rateVal').textContent = prefs.voiceRate.toFixed(2) + '×';
+      }
+
+      // Stato partita
+      let currentLevelKey = 'esploratore';
+      let roundIds = [];
+      let roundIdx = 0;
+      let cards = [];
+      let locked = false;
+      let hintIdx = 0;
+
+      const levelScreen = document.getElementById('levelScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const roundBadge = document.getElementById('roundBadge');
+      const levelLabel = document.getElementById('levelLabel');
+      const verse1 = document.getElementById('verse1');
+      const verse2 = document.getElementById('verse2');
+      const cardsGrid = document.getElementById('cardsGrid');
+      const feedbackMsg = document.getElementById('feedbackMsg');
+      const listenSolvedBtn = document.getElementById('listenSolvedBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const hintBtn = document.getElementById('hintBtn');
+
+      function setMsg(text, kind) {
+        feedbackMsg.textContent = text || '';
+        feedbackMsg.className = 'msg ' + (kind || '');
+      }
+
+      function paintCards() {
+        cardsGrid.innerHTML = '';
+        cards.forEach((c) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'oddc' + (c.ok ? ' ok' : '') + (c.dis ? ' dis' : '') + (c.gone ? ' gone' : '');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'oddbtn';
+          btn.disabled = !!(c.dis || c.gone || locked);
+          btn.setAttribute('aria-label', c.w);
+          btn.innerHTML = `<span class="em" aria-hidden="true">${c.e}</span><span class="ow">${c.w}</span>`;
+          btn.addEventListener('click', () => pickCard(c));
+
+          const spBtn = document.createElement('button');
+          spBtn.type = 'button';
+          spBtn.className = 'btn round small';
+          spBtn.setAttribute('aria-label', 'Ascolta: ' + c.w);
+          spBtn.textContent = '🔊';
+          spBtn.addEventListener('click', () => {
+            stopVoice();
+            speak(c.w);
+          });
+
+          wrap.append(btn, spBtn);
+          cardsGrid.appendChild(wrap);
+        });
+      }
+
+      function setupRound() {
+        const cfg = BY_LEVEL[currentLevelKey];
+        const r = RHYME_ROUNDS[roundIds[roundIdx]];
+        locked = false;
+        hintIdx = 0;
+        setMsg('');
+        listenSolvedBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        hintBtn.disabled = false;
+        roundBadge.textContent = `Filastrocca ${roundIdx + 1} di ${roundIds.length}`;
+        verse1.textContent = r.v1;
+        verse2.textContent = r.v2 + ' …';
+        const others = shuffle(r.others).slice(0, Math.max(2, cfg.cards - 1));
+        cards = shuffle(others.map((o) => ({ w: o.w, e: o.e, ok: false })).concat([{ w: r.ans.w, e: r.ans.e, right: true }]));
+        paintCards();
+        if (prefs.audio) readElements([verse1, verse2]);
+      }
+
+      function pickCard(c) {
+        if (locked || c.dis || c.gone) return;
+        const r = RHYME_ROUNDS[roundIds[roundIdx]];
+        if (c.right) {
+          locked = true;
+          c.ok = true;
+          verse2.textContent = r.v2 + ' ' + r.ans.w + '.';
+          sfx('ok');
+          const t = `Giusto! “${r.pair}” e “${r.ans.w}” finiscono con “${r.end}”.`;
+          setMsg(t, 'ok');
+          stopVoice();
+          speak(t);
+          paintCards();
+          listenSolvedBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          nextBtn.textContent = roundIdx === roundIds.length - 1 ? 'Fatto ✓' : 'Avanti →';
+        } else {
+          c.dis = true;
+          sfx('soft');
+          setMsg('Ascolta bene come finisce la parola: non fa rima. Riprova!', 'soft');
+          paintCards();
+        }
+      }
+
+      function startLevel(key) {
+        currentLevelKey = key;
+        const cfg = BY_LEVEL[key];
+        roundIds = cfg.ids.slice();
+        roundIdx = 0;
+        levelLabel.textContent = 'Livello: ' + cfg.label;
+        levelScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        setupRound();
+      }
+
+      document.querySelectorAll('.level-card').forEach((btn) => {
+        btn.addEventListener('click', () => startLevel(btn.dataset.level));
+      });
+
+      document.getElementById('readVersesBtn').addEventListener('click', () => readElements([verse1, verse2]));
+      listenSolvedBtn.addEventListener('click', () => readElements([verse1, verse2]));
+
+      nextBtn.addEventListener('click', () => {
+        stopVoice();
+        if (roundIdx === roundIds.length - 1) {
+          document.getElementById('victoryModal').classList.remove('hidden');
+          speak('Che belle rime! Ora le conchiglie cantano di nuovo.');
+        } else {
+          roundIdx++;
+          setupRound();
+        }
+      });
+
+      hintBtn.addEventListener('click', () => {
+        if (locked) return;
+        const r = RHYME_ROUNDS[roundIds[roundIdx]];
+        if (hintIdx === 0) {
+          setMsg('Ascolta la filastrocca, con calma.', 'hint');
+          readElements([verse1, verse2]);
+          hintIdx++;
+        } else if (hintIdx === 1) {
+          const t = `Cerca una parola che finisce con “${r.end}”, come “${r.pair}”.`;
+          setMsg(t, 'hint');
+          stopVoice();
+          speak(t);
+          hintIdx++;
+        } else {
+          const left = cards.filter((c) => !c.right && !c.dis && !c.gone);
+          if (left.length > 1) {
+            left[0].gone = true;
+            paintCards();
+            setMsg('Ho tolto una parola che non fa rima.', 'hint');
+          } else {
+            setMsg('Ne sono rimaste poche: ora puoi scegliere tu.', 'hint');
+            hintBtn.disabled = true;
+          }
+        }
+      });
+
+      document.getElementById('changeLevelBtn').addEventListener('click', () => {
+        stopVoice();
+        gameScreen.classList.add('hidden');
+        levelScreen.classList.remove('hidden');
+      });
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        document.getElementById('victoryModal').classList.add('hidden');
+        startLevel(currentLevelKey);
+      });
+
+      document.getElementById('victoryLevelsBtn').addEventListener('click', () => {
+        document.getElementById('victoryModal').classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        levelScreen.classList.remove('hidden');
+      });
+
+      // Impostazioni
+      const settingsModal = document.getElementById('settingsModal');
+      document.getElementById('settingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
+      settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
+
+      const bindToggle = (id, key) => {
+        document.getElementById(id).addEventListener('click', () => {
+          prefs[key] = !prefs[key];
+          if (key === 'audio' && !prefs.audio) stopVoice();
+          savePrefs();
+          applyPrefs();
+        });
+      };
+      bindToggle('toggleCalm', 'calmBg');
+      bindToggle('toggleLarge', 'largeText');
+      bindToggle('toggleAudio', 'audio');
+      bindToggle('toggleMotion', 'reducedMotion');
+
+      document.getElementById('fontSelect').addEventListener('change', (e) => {
+        prefs.font = e.target.value;
+        savePrefs();
+        applyPrefs();
+      });
+
+      document.getElementById('rateRange').addEventListener('input', (e) => {
+        prefs.voiceRate = parseFloat(e.target.value);
+        savePrefs();
+        applyPrefs();
+      });
+
+      applyPrefs();
+    })();
+  </script>
+</body>
+
+</html>
+

@@ -109,10 +109,14 @@
 }
 
 #ageScreen .lypo-float > svg {
-  width: 92px !important;
-  height: 76px !important;
+  display: block;
+  width: 88px !important;
+  height: 68px !important;
   max-width: none !important;
-  transform: translateY(5px);
+  margin: auto;
+  place-self: center;
+  transform: translateX(-5px) !important;
+  transform-origin: center;
   filter: none !important;
 }
 

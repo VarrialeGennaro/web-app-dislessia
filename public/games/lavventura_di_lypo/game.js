@@ -2979,7 +2979,7 @@
     autoRead: true,
     highlight: true,
     font: 'lexend',
-    size: 'normal',
+    size: 'large',
     guide: true,
   };
 
@@ -5089,43 +5089,49 @@
   };
 
   // ---- Impostazioni ----
-  const slider = (label, key, min, max, step, fmt) => {
+  const slider = (label, key, min, max, step, fmt, help) => {
     const out = h('output', { text: fmt(G().settings[key]) });
     const inp = h('input', { type: 'range', min, max, step, value: G().settings[key], 'aria-label': label, on: { input: () => { G().setSetting(key, parseFloat(inp.value)); out.textContent = fmt(parseFloat(inp.value)); } } });
-    return h('label', { class: 'row' }, h('span', { class: 'lab', text: label }), inp, out);
+    return h('label', { class: 'row', title: help }, h('span', { class: 'lab', text: label }), inp, out);
   };
-  const toggle = (label, key) => {
+  const toggle = (label, key, help) => {
     const inp = h('input', { type: 'checkbox', on: { change: () => G().setSetting(key, inp.checked) } });
     inp.checked = !!G().settings[key];
-    return h('label', { class: 'row check' }, inp, h('span', { class: 'lab', text: label }));
+    return h('label', { class: 'row check', title: help }, inp, h('span', { class: 'lab', text: label }));
   };
-  const select = (label, key, opts) => {
+  const select = (label, key, opts, help) => {
     const sel = h('select', { 'aria-label': label, on: { change: () => G().setSetting(key, sel.value) } }, opts.map((o) => h('option', { value: o[0], text: o[1] })));
     sel.value = G().settings[key];
-    return h('label', { class: 'row' }, h('span', { class: 'lab', text: label }), sel);
+    return h('label', { class: 'row', title: help }, h('span', { class: 'lab', text: label }), sel);
   };
   UI.settings = (onSave) => {
     const pct = (v) => Math.round(v * 100) + '%';
-    const group = (title, items) => h('section', { class: 'settings-group' }, h('h3', { text: title }), items);
+    const group = (title, help, items, cls) => h('section', { class: 'settings-group ' + (cls || '') }, h('h3', { text: title }), h('p', { class: 'settings-group-help', text: help }), items);
     const body = h('div', { class: 'settings' },
-      group('Suoni', [
-        slider('Musica', 'music', 0, 1, 0.05, pct),
-        toggle('Disattiva la musica', 'musicMuted'),
-        slider('Voce', 'voice', 0, 1, 0.05, pct),
-        slider('Effetti', 'sfx', 0, 1, 0.05, pct),
-        slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×'),
+      group('Suoni', 'I cursori regolano il volume: a sinistra diminuisce, a destra aumenta. La velocità cambia il ritmo della narrazione.', [
+        slider('Musica', 'music', 0, 1, 0.05, pct, 'Regola il volume della musica di sottofondo.'),
+        toggle('Disattiva la musica', 'musicMuted', 'Attiva questa casella per giocare senza musica.'),
+        slider('Voce', 'voice', 0, 1, 0.05, pct, 'Regola il volume della voce che legge testi e istruzioni.'),
+        slider('Effetti', 'sfx', 0, 1, 0.05, pct, 'Regola il volume dei suoni di conferma e delle azioni.'),
+        slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×', 'Sposta a sinistra per una lettura più lenta o a destra per una lettura più veloce.'),
         h('button', { class: 'btn', on: { click: () => { L.Audio.init(); L.Audio.speak('Ciao! Così suona la mia voce.', 'tarta'); } } }, ico('speaker'), h('span', { text: 'Prova la voce' })),
         L.Audio.supported ? null : h('p', { class: 'muted', text: 'Questo dispositivo non ha una voce italiana: i testi restano sempre scritti.' }),
       ]),
-      group('Lettura', [
-        toggle('Mostra i testi mentre la voce parla', 'subtitles'),
-        toggle('Leggi i testi ad alta voce da solo', 'autoRead'),
-        toggle('Ingrandisci la parola che viene letta', 'highlight'),
-        select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']]),
-        select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']]),
+      group('Lettura', 'Le spunte attivano gli aiuti alla lettura; i menu permettono di scegliere carattere e dimensione del testo.', [
+        toggle('Mostra i testi mentre la voce parla', 'subtitles', 'Mantiene il testo visibile durante la lettura ad alta voce.'),
+        toggle('Leggi i testi ad alta voce da solo', 'autoRead', 'Avvia automaticamente la lettura di dialoghi e istruzioni.'),
+        toggle('Ingrandisci la parola che viene letta', 'highlight', 'Evidenzia e ingrandisce la parola pronunciata in quel momento.'),
+        select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']], 'Scegli il carattere più comodo da leggere.'),
+        select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']], 'Scegli tra testo normale e testo grande.'),
       ]),
-      group('Gioco', [toggle('Mostra le frecce che indicano dove andare', 'guide')])
+      group('Gioco', 'Le frecce guida mostrano la direzione da seguire quando non è chiaro dove andare.', [toggle('Mostra le frecce che indicano dove andare', 'guide', 'Disattiva la casella solo se il bambino preferisce esplorare senza indicazioni.')], 'settings-game-group')
     );
+    if (onSave) {
+      body.prepend(h('div', { class: 'settings-intro settings-wide' },
+        h('strong', { text: 'Impostazioni consigliate per bambini con dislessia' }),
+        h('p', { text: 'I valori già selezionati sono adattati per favorire la migliore fruibilità del gioco: testo grande e leggibile, voce più calma, parole evidenziate e indicazioni visive. Per personalizzarli, sposta i cursori, seleziona o deseleziona le caselle e usa i menu.' })
+      ));
+    }
     if (G().state) {
       const row = h('div', { class: 'levels' });
       const draw = () => {
@@ -5289,10 +5295,9 @@
         h('p', { class: 'sub', text: 'Chi sta usando il gioco?' }),
         h('div', { class: 'role-grid' },
           mkCard('parent', 'Genitori', 'Apri le impostazioni', parentSvg, 'gear', () => UI.settings(() => UI.askAge(true))),
-          mkCard('child', 'Bambino/a', 'Entra subito nel gioco', childSvg, 'star', () => {
+          mkCard('child', 'Bambino/a', 'Scegli la tua età', childSvg, 'star', () => {
             UI.closeModal('role');
-            if (G().hasSave()) UI.continueGame();
-            else UI.askAge();
+            UI.askAge();
           })
         )
       )
@@ -5339,19 +5344,70 @@
   UI.askDifficulty = (age) => {
     UI.closeModal('age');
     const sugg = L.AGES[age].level;
+    const lypoArt = (lv) => {
+      const scenes = {
+        esploratore: {
+          bg: '#dff3ea',
+          details: '<path d="M62 43q28-10 56 0l-3 9q-25-7-50 0z" fill="#4d8b57" stroke="#27394a" stroke-width="3"/><path d="M114 47l20 7-14 8z" fill="#4d8b57" stroke="#27394a" stroke-width="3"/>' +
+            '<path d="M67 77q21 8 42 17" fill="none" stroke="#506c43" stroke-width="6" stroke-linecap="round"/>' +
+            '<rect x="113" y="78" width="27" height="22" rx="5" fill="#70865b" stroke="#27394a" stroke-width="3"/><path d="M120 78v-5h13v5" fill="none" stroke="#27394a" stroke-width="3"/>',
+        },
+        avventuriero: {
+          bg: '#fff0c9',
+          details: '<path d="M61 43q29-11 58 0l-3 9q-26-8-52 0z" fill="#c94f43" stroke="#27394a" stroke-width="3"/><path d="M114 47l25 5-15 9zM118 51l22 14-18 2z" fill="#c94f43" stroke="#27394a" stroke-width="3"/>' +
+            '<path d="M72 52l12-4M108 52l-12-4" stroke="#27394a" stroke-width="3" stroke-linecap="round"/><path d="M67 80h46l-2 17H69z" fill="#596f48" stroke="#27394a" stroke-width="3"/><rect x="72" y="83" width="13" height="11" rx="2" fill="#89a06e"/><rect x="95" y="83" width="13" height="11" rx="2" fill="#89a06e"/>' +
+            '<path d="M127 78q14 8 17 22M132 76q12 4 18 17" fill="none" stroke="#9b6b3f" stroke-width="4" stroke-linecap="round"/>',
+        },
+        maestro: {
+          bg: '#fbe5df',
+          details: '<path d="M59 42q31-13 62 0l-3 10q-28-9-56 0z" fill="#a92f2f" stroke="#27394a" stroke-width="3"/><path d="M115 46l30 4-18 11zM119 51l28 15-22 1z" fill="#a92f2f" stroke="#27394a" stroke-width="3"/>' +
+            '<path d="M70 51l14-5M110 51l-14-5" stroke="#27394a" stroke-width="4" stroke-linecap="round"/><path d="M68 69l10 3M102 72l10-3" stroke="#596f48" stroke-width="3" stroke-linecap="round"/><path d="M67 77l46 20M113 77L67 97" stroke="#506c43" stroke-width="6" opacity=".9"/>' +
+            '<path d="M64 82h52l-2 18H66z" fill="#3f5538" stroke="#27394a" stroke-width="3"/><rect x="68" y="85" width="12" height="12" rx="2" fill="#7d9664"/><rect x="84" y="85" width="12" height="12" rx="2" fill="#7d9664"/><rect x="100" y="85" width="12" height="12" rx="2" fill="#7d9664"/>' +
+            '<path d="M145 25v15M138 32h14M154 53v12M148 59h12" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/>',
+        },
+      };
+      const scene = scenes[lv];
+      return '<svg viewBox="0 0 180 130" aria-hidden="true" focusable="false">' +
+        '<rect width="180" height="130" rx="18" fill="' + scene.bg + '"/><path d="M0 112q45-17 90 0t90 0v18H0z" fill="#b9dfe5"/>' +
+        '<path d="M62 82c-9 7-9 17-18 25M76 86c-5 8-3 16-8 25M90 88v24M104 86c5 8 3 16 8 25M118 82c9 7 9 17 18 25" fill="none" stroke="#ee8a68" stroke-width="10" stroke-linecap="round"/>' +
+        '<ellipse cx="90" cy="62" rx="31" ry="29" fill="#ee8a68" stroke="#27394a" stroke-width="3"/><ellipse cx="75" cy="49" rx="9" ry="5" fill="#f7b19a" transform="rotate(-25 75 49)"/>' +
+        '<circle cx="79" cy="61" r="8" fill="#fff"/><circle cx="101" cy="61" r="8" fill="#fff"/><circle cx="81" cy="63" r="4" fill="#27394a"/><circle cx="103" cy="63" r="4" fill="#27394a"/><circle cx="79.5" cy="60.5" r="1.5" fill="#fff"/><circle cx="101.5" cy="60.5" r="1.5" fill="#fff"/><path d="M82 75q8 6 16 0" fill="none" stroke="#8f4937" stroke-width="3" stroke-linecap="round"/>' +
+        scene.details + '</svg>';
+    };
     const card = (lv) => {
       const p = L.PROFILES[lv];
-      return h('button', { class: 'btn choice big', on: { click: () => { L.Audio.sfx('click'); G().newGame(age, lv); UI.closeModal('diff'); UI.start(true); } } },
-        h('strong', { text: p.name }), h('span', { text: p.desc }), lv === sugg ? h('em', { class: 'tag', text: 'Ti consigliamo questo' }) : null);
+      const recommended = lv === sugg;
+      const difficulty = {
+        esploratore: { number: '1', label: 'Facile' },
+        avventuriero: { number: '2', label: 'Media' },
+        maestro: { number: '3', label: 'Alta' },
+      }[lv];
+      return h('button', {
+        class: 'difficulty-card level-' + lv + (recommended ? ' recommended' : ''),
+        type: 'button',
+        'aria-label': p.name + '. ' + p.desc + (recommended ? ' Consigliato per la tua età.' : '') + ' Seleziona per iniziare.',
+        on: { click: () => { L.Audio.sfx('click'); G().newGame(age, lv); UI.closeModal('diff'); UI.start(true); } },
+      },
+        h('span', { class: 'difficulty-art', html: lypoArt(lv) }),
+        h('span', { class: 'difficulty-copy' },
+          h('strong', { text: p.name }),
+          h('span', { class: 'difficulty-desc', text: p.desc }),
+          h('span', { class: 'difficulty-level', 'aria-label': 'Difficoltà ' + difficulty.number + ': ' + difficulty.label },
+            h('span', { text: 'Difficoltà' }),
+            h('strong', { text: difficulty.number + ' · ' + difficulty.label })
+          ),
+          recommended ? h('em', { class: 'tag', text: 'Ti consigliamo questo' }) : null
+        )
+      );
     };
     const el = h('div', { class: 'titlescreen' },
-      h('div', { class: 'titlebox wide' },
+      h('div', { class: 'titlebox wide level-picker' },
         h('div', { class: 'title-head' },
           h('button', { class: 'btn round title-back', 'aria-label': 'Torna indietro', on: { click: () => { UI.closeModal('diff'); UI.askAge(); } } }, ico('back')),
           h('h1', { class: 'q', text: L.T.diffQ })
         ),
         h('p', { class: 'sub', text: L.T.diffNote }),
-        h('div', { class: 'choices col' }, L.LEVELS.map(card))
+        h('div', { class: 'difficulty-cards' }, L.LEVELS.map(card))
       )
     );
     UI.openModal('diff', el, { closable: false });

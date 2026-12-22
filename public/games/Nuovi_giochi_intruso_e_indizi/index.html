@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>L’intruso e gli indizi — Il Regno di Lumylla</title>
+  <link rel="stylesheet" href="../../fonts/fonts.css" />
+  <style>
+    :root {
+      --cream: #F6EAD2;
+      --peach: #F7D4BC;
+      --pearl: #E4E7EB;
+      --powder: #AFC8DD;
+      --ink: #27394A;
+      --deep: #1F4A5E;
+      --teal: #3E8E9A;
+      --coral: #EE8A68;
+      --gold: #F2C14E;
+      --card: #FBF4E4;
+      --line: #D9C9A8;
+      --fs: 18px;
+      --body-font: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--body-font);
+      font-size: var(--fs);
+      line-height: 1.5;
+      color: var(--ink);
+      background: linear-gradient(180deg, #4fa4b3 0%, #2d7c8f 45%, #1f5668 100%);
+      transition: background 0.3s ease;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    body.calm-bg {
+      background: linear-gradient(180deg, #E8EEF2 0%, #DCE6EC 100%);
+    }
+
+    body.large-text {
+      --fs: 21px;
+    }
+
+    body.font-lexend {
+      --body-font: "Lexend", system-ui, sans-serif;
+    }
+
+    body.font-atkinson {
+      --body-font: "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    body.font-andika {
+      --body-font: "Andika", system-ui, sans-serif;
+    }
+
+    body.reduced-motion * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #bc670e;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      width: min(900px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .site-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .site-home-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 8px 8px 10px 6px;
+      background: #287eb5;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--coral);
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn.green {
+      background: #55A86A;
+      color: #fff;
+    }
+
+    .btn.round {
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .btn.small {
+      width: 40px;
+      min-height: 40px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .panel {
+      width: min(860px, 100%);
+      background: var(--card);
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 0 rgba(31, 74, 94, 0.48);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .portrait {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background: var(--powder);
+      flex: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--deep);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 3.6vw, 2rem);
+    }
+
+    .sub {
+      margin: 4px 0 0;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .level-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      padding: 16px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .level-card:hover {
+      background: #FFF7DF;
+      transform: translateY(-2px);
+    }
+
+    .level-card strong {
+      font-size: 1.15rem;
+      color: var(--deep);
+    }
+
+    .level-card span {
+      font-size: 0.9rem;
+      color: #4f6373;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Progress steps (Lilla -> Pino -> Rio -> Indagine) */
+    .witness-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .w-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6d7f8f;
+    }
+
+    .w-pill.active {
+      border-color: var(--ink);
+      background: #FFE9A8;
+      color: var(--ink);
+    }
+
+    .w-pill.done {
+      border-color: #2F7F57;
+      background: #DDF3E4;
+      color: #246A28;
+    }
+
+    .odd-round {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: #DFF1F4;
+      border: 2px solid var(--teal);
+      font-weight: 700;
+      color: var(--deep);
+      font-size: 0.9rem;
+    }
+
+    .odd-q {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 6px 0 10px;
+      color: var(--deep);
+    }
+
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .oddc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .oddbtn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 8px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s;
+    }
+
+    .oddbtn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #FFFDF7;
+    }
+
+    .oddbtn .em {
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+
+    .oddbtn .ow {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .oddc.ok .oddbtn {
+      background: #DDF3E4;
+      border-color: #2F7F57;
+      box-shadow: none;
+    }
+
+    .oddc.dis .oddbtn {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    .oddc.gone {
+      opacity: 0.25;
+    }
+
+    .clue-book {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .clue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .clue {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 8px 12px;
+      min-height: 54px;
+    }
+
+    .clue .ctext {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .clue-ico {
+      font-size: 1.6rem;
+      flex: none;
+    }
+
+    .clue.empty {
+      border-style: dashed;
+      border-color: var(--line);
+      color: #8396A6;
+    }
+
+    .sus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .sus {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 6px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .sus:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #FFF9EA;
+    }
+
+    .sus img {
+      width: 72px;
+      height: 72px;
+    }
+
+    .sus .ow {
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .sus.ok {
+      background: #DDF3E4;
+      border-color: #2F7F57;
+      box-shadow: none;
+    }
+
+    .sus.dis {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    .msg {
+      min-height: 1.8em;
+      font-weight: 700;
+      margin: 6px 0 12px;
+    }
+
+    .msg.ok {
+      color: #246A28;
+    }
+
+    .msg.soft {
+      color: #9A5A1E;
+    }
+
+    .msg.hint {
+      color: var(--deep);
+      background: #E6F2F5;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .controls-left,
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 46, 62, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--card);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 10px 0 rgba(20, 46, 62, 0.45);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(39, 57, 74, 0.14);
+    }
+
+    .setting-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .setting-select {
+      padding: 6px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .toggle-btn {
+      min-width: 76px;
+      min-height: 38px;
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background: #E4E7EB;
+      font-weight: 700;
+    }
+
+    .toggle-btn.on {
+      background: #55A86A;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .panel {
+        padding: 16px;
+      }
+
+      .hero-head {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .witness-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .odd-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="site-home" href="../../index.html">
+      <span class="site-home-mark" aria-hidden="true">L</span>
+      <span>Torna a Lumylla</span>
+    </a>
+    <button id="settingsBtn" type="button" class="btn" aria-label="Impostazioni">
+      <span aria-hidden="true">⚙️</span>
+      <span>Impostazioni</span>
+    </button>
+  </header>
+
+  <!-- SCHERMATA DI SCELTA LIVELLO -->
+  <main id="levelScreen" class="panel">
+    <div class="hero-head">
+      <img id="tartaPortraitMenu" class="portrait" alt="Nonna Tarta" />
+      <div>
+        <h1>Chi ha mangiato la marmellata?</h1>
+        <p class="sub">Quale parola non c’entra &amp; Quaderno degli indizi</p>
+      </div>
+    </div>
+    <p>
+      Stanotte qualcuno ha mangiato la marmellata di alghe dolci di Nonna Tarta!
+      Aiuta <strong>Lilla</strong>, <strong>Pino</strong> e <strong>Rio</strong> a trovare la parola intrusa nei loro oggetti:
+      ognuno ti darà un indizio per scoprire chi è stato!
+    </p>
+    <div class="levels-grid">
+      <button type="button" class="level-card" data-level="esploratore">
+        <span class="level-badge">3 carte · 2 round per amico</span>
+        <strong>Esploratore</strong>
+        <span>Categorie chiare e meno carte per iniziare con calma.</span>
+      </button>
+      <button type="button" class="level-card" data-level="avventuriero">
+        <span class="level-badge">4 carte · 3 round per amico</span>
+        <strong>Avventuriero</strong>
+        <span>Gruppi di significato da esplorare con più carte.</span>
+      </button>
+      <button type="button" class="level-card" data-level="maestro">
+        <span class="level-badge">4 carte · Rime e suoni iniziali</span>
+        <strong>Maestro dell’avventura</strong>
+        <span>Sfide anche su rime e suoni iniziali delle parole!</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- SCHERMATA DI GIOCO -->
+  <main id="gameScreen" class="panel hidden">
+    <div class="witness-bar" aria-label="Avanzamento dell’indagine">
+      <div class="w-pill" data-step="0">1. Lilla</div>
+      <div class="w-pill" data-step="1">2. Pino</div>
+      <div class="w-pill" data-step="2">3. Rio</div>
+      <div class="w-pill" data-step="3">4. Chi è stato?</div>
+    </div>
+
+    <div class="hero-head">
+      <img id="speakerPortrait" class="portrait" alt="" />
+      <div style="flex:1;">
+        <h1 id="stageTitle">Il cestino di Lilla</h1>
+        <p class="sub" id="stageContext">Contesto</p>
+      </div>
+      <div id="roundBadge" class="odd-round">Gioco 1 di 2</div>
+    </div>
+
+    <!-- AREA INTRUSO -->
+    <section id="oddSection">
+      <div id="oddQuestion" class="odd-q">Quale non c’entra con le altre?</div>
+      <div id="cardsGrid" class="odd-grid"></div>
+    </section>
+
+    <!-- AREA INDAGINE FINALE -->
+    <section id="suspectsSection" class="hidden">
+      <div class="odd-q">Chi è stato? Tocca il sospettato giusto!</div>
+      <div id="suspectsGrid" class="sus-grid"></div>
+    </section>
+
+    <div id="feedbackMsg" class="msg" aria-live="polite"></div>
+
+    <div class="controls">
+      <div class="controls-left">
+        <button id="changeLevelBtn" type="button" class="btn">← Livelli</button>
+        <button id="hintBtn" type="button" class="btn">💡 Aiuto</button>
+        <button id="readPromptBtn" type="button" class="btn">🔊 Ascolta</button>
+      </div>
+      <div class="controls-right">
+        <button id="nextBtn" type="button" class="btn primary hidden">Avanti →</button>
+      </div>
+    </div>
+
+    <!-- QUADERNO DEGLI INDIZI SEMPRE CONSULTABILE -->
+    <section class="clue-book" aria-label="Quaderno degli indizi">
+      <h3>Quaderno degli indizi (<span id="clueCount">0</span> su 3)</h3>
+      <div id="clueList" class="clue-list"></div>
+    </section>
+  </main>
+
+  <!-- MODALE IMPOSTAZIONI -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Impostazioni">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2>Impostazioni</h2>
+        <button id="closeSettingsBtn" type="button" class="btn round" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Sfondo calmo</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Sfondo neutro per affaticare meno gli occhi</div>
+        </div>
+        <button id="toggleCalm" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Testo grande</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Aumenta la grandezza delle parole</div>
+        </div>
+        <button id="toggleLarge" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Audio e voce</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Suoni e lettura automatica ad alta voce</div>
+        </div>
+        <button id="toggleAudio" type="button" class="toggle-btn on" aria-pressed="true">On</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Animazioni ridotte</strong>
+          <div style="font-size:0.85rem; opacity:0.8;">Meno movimenti sullo schermo</div>
+        </div>
+        <button id="toggleMotion" type="button" class="toggle-btn" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting-row">
+        <label for="fontSelect"><strong>Carattere</strong></label>
+        <select id="fontSelect" class="setting-select">
+          <option value="lexend">Lexend</option>
+          <option value="atkinson">Atkinson Hyperlegible</option>
+          <option value="andika">Andika</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="rateRange"><strong>Velocità voce</strong> (<span id="rateVal">0.85×</span>)</label>
+        <input id="rateRange" type="range" min="0.6" max="1.2" step="0.05" value="0.85" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE VITTORIA -->
+  <div id="victoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mistero risolto">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:3rem; margin-bottom:6px;">🔍✨🍯</div>
+      <h2>Mistero risolto!</h2>
+      <p style="margin:10px 0 8px;">
+        <strong>Era Fiocco!</strong> Piccolo com’è, ha le scaglie luccicanti, nuota veloce ed è passato dalla finestrella.
+      </p>
+      <p style="margin:0 0 18px; color:#4f6373; font-size:0.95rem;">
+        Nonna Tarta preparerà un vasetto di marmellata in più per tutti!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button id="playAgainBtn" type="button" class="btn green">Gioca di nuovo</button>
+        <button id="victoryLevelsBtn" type="button" class="btn">Cambia livello</button>
+        <a class="btn primary" href="../../index.html" style="text-decoration:none;">Torna a Lumylla</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TAU = Math.PI * 2;
+
+      const ODD_ROUNDS = {
+        mare: { kind: 'sem', cat: 'animali del mare', items: [{ w: 'pesce', e: '🐟' }, { w: 'granchio', e: '🦀' }, { w: 'polpo', e: '🐙' }], odd: { w: 'gatto', e: '🐱' }, why: 'Pesce, granchio e polpo vivono nel mare. Il gatto vive sulla terra.' },
+        frutta: { kind: 'sem', cat: 'frutti', items: [{ w: 'mela', e: '🍎' }, { w: 'pera', e: '🍐' }, { w: 'banana', e: '🍌' }], odd: { w: 'pane', e: '🍞' }, why: 'Mela, pera e banana sono frutti. Il pane no.' },
+        vestiti: { kind: 'sem', cat: 'cose da indossare', items: [{ w: 'cappello', e: '🎩' }, { w: 'calzino', e: '🧦' }, { w: 'sciarpa', e: '🧣' }], odd: { w: 'palla', e: '⚽' }, why: 'Cappello, calzino e sciarpa si indossano. La palla no.' },
+        cielo: { kind: 'sem', cat: 'cose che si vedono nel cielo', items: [{ w: 'sole', e: '☀️' }, { w: 'luna', e: '🌙' }, { w: 'stella', e: '⭐' }], odd: { w: 'albero', e: '🌳' }, why: 'Sole, luna e stella stanno nel cielo. L’albero sta sulla terra.' },
+        scuola: { kind: 'sem', cat: 'cose che si usano a scuola', items: [{ w: 'matita', e: '✏️' }, { w: 'quaderno', e: '📓' }, { w: 'penna', e: '🖊️' }], odd: { w: 'ombrello', e: '☂️' }, why: 'Matita, quaderno e penna si usano a scuola. L’ombrello no.' },
+        musica: { kind: 'sem', cat: 'strumenti musicali', items: [{ w: 'chitarra', e: '🎸' }, { w: 'tamburo', e: '🥁' }, { w: 'tromba', e: '🎺' }], odd: { w: 'forchetta', e: '🍴' }, why: 'Chitarra, tamburo e tromba si suonano. La forchetta si usa per mangiare.' },
+        viaggio: { kind: 'sem', cat: 'mezzi per spostarsi', items: [{ w: 'auto', e: '🚗' }, { w: 'treno', e: '🚆' }, { w: 'bici', e: '🚲' }], odd: { w: 'fiore', e: '🌸' }, why: 'Auto, treno e bici ci portano in giro. Il fiore no.' },
+        fattoria: { kind: 'sem', cat: 'animali della fattoria', items: [{ w: 'mucca', e: '🐄' }, { w: 'pecora', e: '🐑' }, { w: 'gallina', e: '🐔' }], odd: { w: 'delfino', e: '🐬' }, why: 'Mucca, pecora e gallina vivono in fattoria. Il delfino vive nel mare.' },
+        r_one: { kind: 'rhyme', items: [{ w: 'pallone', e: '⚽' }, { w: 'leone', e: '🦁' }, { w: 'limone', e: '🍋' }], odd: { w: 'mela', e: '🍎' }, why: 'Pallone, leone e limone finiscono tutte con “one”. Mela no.' },
+        r_ino: { kind: 'rhyme', items: [{ w: 'bambino', e: '👶' }, { w: 'pulcino', e: '🐥' }, { w: 'delfino', e: '🐬' }], odd: { w: 'gatto', e: '🐱' }, why: 'Bambino, pulcino e delfino finiscono tutte con “ino”. Gatto no.' },
+        r_ano: { kind: 'rhyme', items: [{ w: 'mano', e: '✋' }, { w: 'piano', e: '🎹' }, { w: 'vulcano', e: '🌋' }], odd: { w: 'luna', e: '🌙' }, why: 'Mano, piano e vulcano finiscono tutte con “ano”. Luna no.' },
+        s_m: { kind: 'start', items: [{ w: 'mela', e: '🍎' }, { w: 'mano', e: '✋' }, { w: 'mare', e: '🌊' }], odd: { w: 'pane', e: '🍞' }, why: 'Mela, mano e mare iniziano con la M. Pane inizia con la P.' },
+        s_l: { kind: 'start', items: [{ w: 'luna', e: '🌙' }, { w: 'lupo', e: '🐺' }, { w: 'libro', e: '📖' }], odd: { w: 'sole', e: '☀️' }, why: 'Luna, lupo e libro iniziano con la L. Sole inizia con la S.' },
+        s_p: { kind: 'start', items: [{ w: 'pane', e: '🍞' }, { w: 'pesce', e: '🐟' }, { w: 'pera', e: '🍐' }], odd: { w: 'topo', e: '🐭' }, why: 'Pane, pesce e pera iniziano con la P. Topo inizia con la T.' },
+      };
+
+      const CLUES = [
+        { id: 'clue_lilla', who: 'lilla', icon: '✨', text: 'Vicino al vasetto c’era una piccola scaglia luccicante.' },
+        { id: 'clue_pino', who: 'pino', icon: '🪟', text: 'La finestrella è molto stretta: non ci passa chi ha le pinze.' },
+        { id: 'clue_rio', who: 'rio', icon: '💨', text: 'Una piccola ombra ha nuotato veloce. Io invece nuoto piano piano.' },
+      ];
+
+      const STAGES = [
+        {
+          speaker: 'lilla',
+          title: 'Il cestino di Lilla',
+          context: 'Lilla ha messo nel cestino tante cose mescolate. Trova quella che non c’entra per avere il 1° indizio!',
+          clueId: 'clue_lilla',
+          byLevel: { esploratore: ['mare', 'frutta'], avventuriero: ['mare', 'frutta', 'vestiti'], maestro: ['r_one', 's_m', 'vestiti'] },
+        },
+        {
+          speaker: 'pino',
+          title: 'Lo scaffale di Pino',
+          context: 'Pino sta sistemando lo scaffale. Ci sono delle cose fuori posto: trova l’intruso per il 2° indizio!',
+          clueId: 'clue_pino',
+          byLevel: { esploratore: ['cielo', 'scuola'], avventuriero: ['cielo', 'scuola', 'musica'], maestro: ['r_ino', 's_l', 'musica'] },
+        },
+        {
+          speaker: 'rio',
+          title: 'La collezione di Rio',
+          context: 'Rio sta mettendo in ordine la sua collezione. Trova cosa non c’entra per il 3° indizio!',
+          clueId: 'clue_rio',
+          byLevel: { esploratore: ['viaggio', 'fattoria'], avventuriero: ['viaggio', 'fattoria', 'vestiti'], maestro: ['r_ano', 's_p', 'fattoria'] },
+        },
+      ];
+
+      const SUSPECTS = {
+        list: ['pino', 'rio', 'fiocco'],
+        names: { pino: 'Pino', rio: 'Rio', fiocco: 'Fiocco', tarta: 'Nonna Tarta', lilla: 'Lilla' },
+        culprit: 'fiocco',
+        why: 'Sì! Fiocco ha le scaglie, è piccolo e nuota veloce.',
+        reasons: {
+          pino: 'Pino ha le pinze e non passa dalla finestrella stretta. Rileggi gli indizi!',
+          rio: 'Rio nuota piano piano, ma l’ombra era veloce. Rileggi gli indizi!',
+        },
+      };
+
+      const LEVEL_CARDS = { esploratore: 3, avventuriero: 4, maestro: 4 };
+      const QUESTION = {
+        sem: 'Quale non c’entra con le altre?',
+        rhyme: 'Quale parola non fa rima con le altre?',
+        start: 'Quale parola non inizia come le altre?',
+      };
+
+      // Ritratti vettoriali dei personaggi di Lumylla (con le correzioni per Tarta e Rio)
+      const portraitCache = {};
+      function ell(c, x, y, rx, ry, fill, stroke, lw) {
+        c.beginPath();
+        c.ellipse(x, y, rx, ry, 0, 0, TAU);
+        if (fill) { c.fillStyle = fill; c.fill(); }
+        if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+      }
+      function lin(c, x0, y0, x1, y1, stops) {
+        const g = c.createLinearGradient(x0, y0, x1, y1);
+        stops.forEach((s) => g.addColorStop(s[0], s[1]));
+        return g;
+      }
+      function rad(c, x, y, r0, r1, stops) {
+        const g = c.createRadialGradient(x, y, r0, x, y, r1);
+        stops.forEach((s) => g.addColorStop(s[0], s[1]));
+        return g;
+      }
+
+      function drawTurtle(c, x, y) {
+        const t = 0.3;
+        const hover = 14 + Math.sin(t * 1.6) * 2.5;
+        c.save();
+        c.translate(x, y - hover);
+        c.lineCap = 'round';
+        c.save();
+        c.translate(-26, -8);
+        c.rotate(0.5 + Math.sin(t * 2) * 0.1);
+        ell(c, 0, 0, 16, 7, '#9DBF7E');
+        c.restore();
+        c.fillStyle = '#9DBF7E';
+        c.beginPath(); c.moveTo(-42, -16); c.lineTo(-56, -10); c.lineTo(-42, -8); c.fill();
+        c.beginPath();
+        c.ellipse(0, -26, 45, 31, 0, Math.PI, TAU);
+        c.bezierCurveTo(45, -4, -45, -4, -45, -26);
+        c.fillStyle = lin(c, -40, -56, 40, 0, [[0, '#A8CB86'], [0.6, '#76A25F'], [1, '#587F4E']]);
+        c.fill();
+        ell(c, 0, -10, 46, 6, '#F2D7A8');
+        c.save(); c.translate(18, -6); c.rotate(0.35); ell(c, 0, 0, 18, 7, '#A9C98B'); c.restore();
+        ell(c, 44, -22, 15, 13, '#B6D18F');
+        ell(c, 56, -19, 7, 6, '#B6D18F');
+        ell(c, 47, -26, 3, 3.4, '#2B2A3A');
+        c.strokeStyle = '#7A5A3A';
+        c.lineWidth = 2;
+        c.beginPath(); c.arc(47, -26, 6.5, 0, TAU); c.stroke();
+        c.beginPath(); c.arc(55, -17, 4, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+        c.restore();
+      }
+
+      function drawCrab(c, x, y) {
+        const t = 0.3;
+        c.save();
+        c.translate(x, y);
+        c.lineCap = 'round';
+        const by = -26 + Math.sin(t * 2) * 1.2;
+        c.strokeStyle = '#C9503A'; c.lineWidth = 4;
+        [-1, 1].forEach((s) => {
+          for (let i = 0; i < 3; i++) {
+            c.beginPath(); c.moveTo(s * (14 + i * 9), by + 6); c.lineTo(s * (24 + i * 11), by + 16); c.lineTo(s * (28 + i * 12), -2); c.stroke();
+          }
+        });
+        [-1, 1].forEach((s) => {
+          c.strokeStyle = '#D9604A'; c.lineWidth = 7;
+          c.beginPath(); c.moveTo(s * 30, by); c.lineTo(s * 46, by - 14); c.stroke();
+          c.save(); c.translate(s * 50, by - 22); c.rotate(s * -0.4);
+          [-1, 1].forEach((p) => { c.save(); c.rotate(p * 0.25); ell(c, 0, -10, 6.5, 12, '#E4684F'); c.restore(); });
+          c.restore();
+        });
+        c.beginPath(); c.ellipse(0, by, 34, 22, 0, 0, TAU);
+        c.fillStyle = rad(c, -10, by - 10, 3, 40, [[0, '#F28C72'], [0.6, '#E4684F'], [1, '#C9503A']]);
+        c.fill();
+        [-1, 1].forEach((s) => {
+          c.strokeStyle = '#E4684F'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(s * 10, by - 16); c.lineTo(s * 12, by - 31); c.stroke();
+          ell(c, s * 12, by - 34, 6.5, 6.5, '#FFFFFF');
+          ell(c, s * 12 + 1, by - 33, 3, 3, '#2B2A3A');
+        });
+        c.strokeStyle = '#7A2E22'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(-18, by - 44); c.lineTo(-6, by - 40); c.moveTo(18, by - 44); c.lineTo(6, by - 40); c.stroke();
+        c.beginPath(); c.arc(0, by + 12, 6, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+        c.restore();
+      }
+
+      function drawJelly(c, x, y) {
+        const t = 0.3;
+        const hover = 52 + Math.sin(t * 1.3) * 6;
+        c.save();
+        c.translate(x, y - hover);
+        c.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          const bx = -22 + i * 8.8;
+          c.strokeStyle = 'rgba(214,170,240,.75)'; c.lineWidth = 2.6;
+          c.beginPath(); c.moveTo(bx, 4);
+          for (let j = 1; j <= 6; j++) c.lineTo(bx + Math.sin(t * 2.2 + i + j * 0.7) * (2 + j * 0.8), 4 + j * 6);
+          c.stroke();
+        }
+        c.beginPath();
+        c.moveTo(-34, 4);
+        c.bezierCurveTo(-36, -46, 36, -46, 34, 4);
+        for (let i = 0; i < 6; i++) {
+          const sx = 34 - i * (68 / 6);
+          c.quadraticCurveTo(sx - 5.7, 11, sx - 11.3, 4);
+        }
+        c.closePath();
+        c.fillStyle = lin(c, 0, -40, 0, 8, [[0, 'rgba(250,205,232,.96)'], [1, 'rgba(200,170,245,.9)']]);
+        c.fill();
+        ell(c, -9, -6, 2.8, 3.4, '#4A3560');
+        ell(c, 9, -6, 2.8, 3.4, '#4A3560');
+        c.strokeStyle = '#4A3560'; c.lineWidth = 1.8;
+        c.beginPath(); c.arc(0, -2, 5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+        c.restore();
+      }
+
+      function drawSeahorse(c, x, y) {
+        const t = 0.3;
+        const hover = 8 + Math.sin(t * 1.7) * 3;
+        c.save();
+        c.translate(x, y - hover);
+        c.lineCap = 'round';
+        const pts = [[10, -88], [5, -76], [0, -62], [5, -48], [8, -34], [2, -20], [-8, -13], [-13, -4], [-7, 3]];
+        const sw = (i) => Math.sin(t * 2 + i * 0.6) * (i * 0.5);
+        c.save();
+        c.translate(-8, -56 + sw(3));
+        c.fillStyle = 'rgba(255,214,120,.85)';
+        c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(-22, 0, 0, 14); c.closePath(); c.fill();
+        c.restore();
+        for (let i = 0; i < pts.length - 1; i++) {
+          for (let k = 0; k <= 4; k++) {
+            const u = k / 5;
+            const px = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u + sw(i + u);
+            const py = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u;
+            const r = Math.max(3, 12 - (i + u) * 1.25);
+            ell(c, px, py, r, r, i < 5 ? '#F2B84B' : '#E9A23B');
+          }
+        }
+        c.save();
+        c.translate(12, -88);
+        c.rotate(0.08);
+        ell(c, 0, 0, 12, 11, '#F2B84B');
+        ell(c, 13, 3, 11, 4, '#F2B84B');
+        ell(c, 4, -3, 3.6, 3.8, '#FFFFFF');
+        ell(c, 5, -3, 1.8, 2, '#2B2A3A');
+        c.strokeStyle = '#8A4A22'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(11, 6, 3, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+        [-8, -3, 2].forEach((k) => ell(c, k, -11, 2.4, 3.2, '#E08A32'));
+        c.restore();
+        c.restore();
+      }
+
+      function drawFish(c, x, y) {
+        const t = 0.3;
+        const hover = 30 + Math.sin(t * 2.4) * 4;
+        c.save();
+        c.translate(x, y - hover);
+        const wag = Math.sin(t * 9) * 4;
+        c.fillStyle = '#F2893C';
+        c.beginPath(); c.moveTo(-12, 0); c.lineTo(-26, -9 + wag); c.lineTo(-26, 9 + wag); c.closePath(); c.fill();
+        ell(c, 0, 0, 17, 11, '#F6A04D');
+        c.fillStyle = 'rgba(255,255,255,.8)';
+        c.fillRect(-4, -10, 4, 20);
+        ell(c, 8, -3, 3.4, 3.6, '#FFFFFF');
+        ell(c, 9, -3, 1.8, 2, '#2B2A3A');
+        ell(c, -2, -12, 7, 3.4, '#F2893C');
+        c.restore();
+      }
+
+      function getPortrait(who) {
+        if (portraitCache[who]) return portraitCache[who];
+        const cv = document.createElement('canvas');
+        cv.width = 168;
+        cv.height = 168;
+        const c = cv.getContext('2d');
+        c.scale(2, 2);
+        c.fillStyle = 'rgba(175,200,221,.35)';
+        c.beginPath();
+        c.arc(42, 42, 42, 0, TAU);
+        c.fill();
+        if (who === 'tarta') {
+          c.save();
+          c.translate(42, 42);
+          c.scale(0.62, 0.62);
+          drawTurtle(c, -3.5, 42);
+          c.restore();
+        } else if (who === 'pino') {
+          drawCrab(c, 42, 80);
+        } else if (who === 'lilla') {
+          drawJelly(c, 42, 98);
+        } else if (who === 'rio') {
+          c.save();
+          c.beginPath();
+          c.arc(42, 42, 42, 0, TAU);
+          c.clip();
+          c.translate(34, 44);
+          c.scale(1.5, 1.5);
+          drawSeahorse(c, -12, 97.4);
+          c.restore();
+        } else if (who === 'fiocco') {
+          drawFish(c, 46, 72);
+        }
+        portraitCache[who] = cv.toDataURL('image/png');
+        return portraitCache[who];
+      }
+
+      document.getElementById('tartaPortraitMenu').src = getPortrait('tarta');
+
+      // Audio + Speech
+      let audioCtx = null;
+      function sfx(kind) {
+        if (!prefs.audio) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t = audioCtx.currentTime;
+          const play = (freq, start, dur, vol) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, start);
+            g.gain.linearRampToValueAtTime(vol, start + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(start);
+            o.stop(start + dur + 0.02);
+          };
+          if (kind === 'ok') {
+            play(523.25, t, 0.14, 0.12);
+            play(659.25, t + 0.09, 0.18, 0.14);
+            play(783.99, t + 0.18, 0.25, 0.14);
+          } else {
+            play(310, t, 0.16, 0.08);
+          }
+        } catch (e) {}
+      }
+
+      const supportedSpeech = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+      function stopVoice() {
+        if (supportedSpeech) {
+          try { speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+      function speak(text) {
+        if (!prefs.audio || !supportedSpeech) return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const vs = speechSynthesis.getVoices();
+          const it = vs.find((v) => v.lang && v.lang.toLowerCase().startsWith('it'));
+          if (it) u.voice = it;
+          u.lang = 'it-IT';
+          u.rate = prefs.voiceRate;
+          speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Preferenze condivise
+      const GLOBAL_KEY = 'lumilla-accessibility-preferences';
+      const LOCAL_KEY = 'lumylla_intruso_indizi_prefs_v1';
+      let prefs = { calmBg: false, largeText: false, audio: true, reducedMotion: false, font: 'lexend', voiceRate: 0.85 };
+
+      try {
+        const g = JSON.parse(localStorage.getItem(GLOBAL_KEY) || '{}');
+        if (g.font && ['lexend', 'atkinson', 'andika'].includes(g.font)) prefs.font = g.font;
+        if (g.textSize === 'large') prefs.largeText = true;
+        const l = JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}');
+        prefs = Object.assign(prefs, l);
+      } catch (e) {}
+
+      function savePrefs() {
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      function applyPrefs() {
+        document.body.classList.toggle('calm-bg', !!prefs.calmBg);
+        document.body.classList.toggle('large-text', !!prefs.largeText);
+        document.body.classList.toggle('reduced-motion', !!prefs.reducedMotion);
+        document.body.classList.remove('font-lexend', 'font-atkinson', 'font-andika');
+        document.body.classList.add('font-' + prefs.font);
+
+        const setToggle = (id, val) => {
+          const el = document.getElementById(id);
+          el.classList.toggle('on', !!val);
+          el.setAttribute('aria-pressed', val ? 'true' : 'false');
+          el.textContent = val ? 'On' : 'Off';
+        };
+        setToggle('toggleCalm', prefs.calmBg);
+        setToggle('toggleLarge', prefs.largeText);
+        setToggle('toggleAudio', prefs.audio);
+        setToggle('toggleMotion', prefs.reducedMotion);
+        document.getElementById('fontSelect').value = prefs.font;
+        document.getElementById('rateRange').value = String(prefs.voiceRate);
+        document.getElementById('rateVal').textContent = prefs.voiceRate.toFixed(2) + '×';
+      }
+
+      // Stato della partita
+      let currentLevel = 'esploratore';
+      let stageIdx = 0; // 0 = Lilla, 1 = Pino, 2 = Rio, 3 = Indagine (Tarta)
+      let roundIdx = 0;
+      let cards = [];
+      let locked = false;
+      let hintIdx = 0;
+      let collectedClues = new Set();
+      let suspectState = {};
+
+      const levelScreen = document.getElementById('levelScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const speakerPortrait = document.getElementById('speakerPortrait');
+      const stageTitle = document.getElementById('stageTitle');
+      const stageContext = document.getElementById('stageContext');
+      const roundBadge = document.getElementById('roundBadge');
+      const oddSection = document.getElementById('oddSection');
+      const oddQuestion = document.getElementById('oddQuestion');
+      const cardsGrid = document.getElementById('cardsGrid');
+      const suspectsSection = document.getElementById('suspectsSection');
+      const suspectsGrid = document.getElementById('suspectsGrid');
+      const feedbackMsg = document.getElementById('feedbackMsg');
+      const hintBtn = document.getElementById('hintBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const clueList = document.getElementById('clueList');
+      const clueCount = document.getElementById('clueCount');
+
+      function setMsg(text, kind) {
+        feedbackMsg.textContent = text || '';
+        feedbackMsg.className = 'msg ' + (kind || '');
+      }
+
+      function renderWitnessBar() {
+        document.querySelectorAll('.w-pill').forEach((el) => {
+          const idx = Number(el.dataset.step);
+          el.classList.remove('active', 'done');
+          if (idx < stageIdx) el.classList.add('done');
+          else if (idx === stageIdx) el.classList.add('active');
+        });
+      }
+
+      function renderClueBook() {
+        clueCount.textContent = String(collectedClues.size);
+        clueList.innerHTML = '';
+        CLUES.forEach((c) => {
+          const has = collectedClues.has(c.id);
+          const row = document.createElement('div');
+          row.className = 'clue' + (has ? '' : ' empty');
+          if (has) {
+            row.innerHTML = `<span class="clue-ico" aria-hidden="true">${c.icon}</span><span class="ctext">${c.text}</span>`;
+            const sp = document.createElement('button');
+            sp.type = 'button';
+            sp.className = 'btn round small';
+            sp.setAttribute('aria-label', 'Ascolta l’indizio');
+            sp.textContent = '🔊';
+            sp.addEventListener('click', () => speak(c.text));
+            row.appendChild(sp);
+          } else {
+            row.innerHTML = `<span class="clue-ico" aria-hidden="true">❔</span><span class="ctext">Un indizio ancora da trovare (${SUSPECTS.names[c.who]}).</span>`;
+          }
+          clueList.appendChild(row);
+        });
+      }
+
+      function paintOddCards() {
+        cardsGrid.innerHTML = '';
+        cards.forEach((c) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'oddc' + (c.ok ? ' ok' : '') + (c.dis ? ' dis' : '') + (c.gone ? ' gone' : '');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'oddbtn';
+          btn.disabled = !!(c.dis || c.gone || locked);
+          btn.setAttribute('aria-label', c.w);
+          btn.innerHTML = `<span class="em" aria-hidden="true">${c.e}</span><span class="ow">${c.w}</span>`;
+          btn.addEventListener('click', () => pickOddCard(c));
+
+          const sp = document.createElement('button');
+          sp.type = 'button';
+          sp.className = 'btn round small';
+          sp.setAttribute('aria-label', 'Ascolta: ' + c.w);
+          sp.textContent = '🔊';
+          sp.addEventListener('click', () => speak(c.w));
+
+          wrap.append(btn, sp);
+          cardsGrid.appendChild(wrap);
+        });
+      }
+
+      function setupOddRound() {
+        const st = STAGES[stageIdx];
+        const ids = st.byLevel[currentLevel];
+        const r = ODD_ROUNDS[ids[roundIdx]];
+        locked = false;
+        hintIdx = 0;
+        setMsg('');
+        nextBtn.classList.add('hidden');
+        hintBtn.disabled = false;
+
+        oddSection.classList.remove('hidden');
+        suspectsSection.classList.add('hidden');
+        speakerPortrait.src = getPortrait(st.speaker);
+        stageTitle.textContent = st.title;
+        stageContext.textContent = st.context;
+        roundBadge.textContent = `Gioco ${roundIdx + 1} di ${ids.length}`;
+        oddQuestion.textContent = QUESTION[r.kind];
+
+        const count = LEVEL_CARDS[currentLevel];
+        const others = shuffle(r.items).slice(0, Math.max(2, count - 1));
+        cards = shuffle(others.map((o) => ({ w: o.w, e: o.e, odd: false })).concat([{ w: r.odd.w, e: r.odd.e, odd: true }]));
+        paintOddCards();
+        renderWitnessBar();
+        renderClueBook();
+
+        if (prefs.audio) speak(oddQuestion.textContent + ' ' + cards.map((c) => c.w).join(', '));
+      }
+
+      function pickOddCard(c) {
+        if (locked || c.dis || c.gone) return;
+        const st = STAGES[stageIdx];
+        const ids = st.byLevel[currentLevel];
+        const r = ODD_ROUNDS[ids[roundIdx]];
+        if (c.odd) {
+          locked = true;
+          c.ok = true;
+          sfx('ok');
+          const lastRound = roundIdx === ids.length - 1;
+          if (lastRound) {
+            collectedClues.add(st.clueId);
+            renderClueBook();
+            setMsg('Giusto! ' + r.why + ' Hai ottenuto un nuovo indizio nel quaderno!', 'ok');
+            speak(r.why + ' Hai ottenuto un nuovo indizio nel quaderno!');
+          } else {
+            setMsg('Giusto! ' + r.why, 'ok');
+            speak(r.why);
+          }
+          paintOddCards();
+          nextBtn.classList.remove('hidden');
+          nextBtn.textContent = lastRound ? (stageIdx === 2 ? 'Vai all’indagine →' : 'Prossimo amico →') : 'Avanti →';
+        } else {
+          c.dis = true;
+          sfx('soft');
+          setMsg(r.kind === 'sem' ? 'Questa c’entra con le altre. Guarda ancora!' : 'Questa va bene con le altre. Ascolta ancora!', 'soft');
+          paintOddCards();
+        }
+      }
+
+      function setupSuspects() {
+        locked = false;
+        hintIdx = 0;
+        suspectState = {};
+        setMsg('');
+        nextBtn.classList.add('hidden');
+        hintBtn.disabled = false;
+
+        oddSection.classList.add('hidden');
+        suspectsSection.classList.remove('hidden');
+        speakerPortrait.src = getPortrait('tarta');
+        stageTitle.textContent = 'Chi ha mangiato la marmellata?';
+        stageContext.textContent = 'Rileggi i 3 indizi nel tuo quaderno e scegli chi secondo te è stato.';
+        roundBadge.textContent = 'Indagine finale';
+        renderWitnessBar();
+        renderClueBook();
+        paintSuspects();
+
+        if (prefs.audio) speak('Hai tutti gli indizi! Rileggiamoli insieme e scopriamo chi è stato.');
+      }
+
+      function paintSuspects() {
+        suspectsGrid.innerHTML = '';
+        SUSPECTS.list.forEach((who) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sus' + (suspectState[who] === 'no' ? ' dis' : '') + (suspectState[who] === 'ok' ? ' ok' : '');
+          btn.disabled = locked || suspectState[who] === 'no';
+          btn.innerHTML = `<img src="${getPortrait(who)}" alt="" /><span class="ow">${SUSPECTS.names[who]}</span>`;
+          btn.addEventListener('click', () => pickSuspect(who));
+          suspectsGrid.appendChild(btn);
+        });
+      }
+
+      function pickSuspect(who) {
+        if (locked) return;
+        if (who === SUSPECTS.culprit) {
+          locked = true;
+          suspectState[who] = 'ok';
+          sfx('ok');
+          setMsg(SUSPECTS.why, 'ok');
+          speak(SUSPECTS.why);
+          paintSuspects();
+          setTimeout(() => {
+            document.getElementById('victoryModal').classList.remove('hidden');
+          }, 2200);
+        } else {
+          suspectState[who] = 'no';
+          sfx('soft');
+          setMsg(SUSPECTS.reasons[who], 'soft');
+          speak(SUSPECTS.reasons[who]);
+          paintSuspects();
+        }
+      }
+
+      function startGame(level) {
+        currentLevel = level;
+        stageIdx = 0;
+        roundIdx = 0;
+        collectedClues = new Set();
+        levelScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        setupOddRound();
+      }
+
+      document.querySelectorAll('.level-card').forEach((btn) => {
+        btn.addEventListener('click', () => startGame(btn.dataset.level));
+      });
+
+      nextBtn.addEventListener('click', () => {
+        stopVoice();
+        if (stageIdx < 3) {
+          const ids = STAGES[stageIdx].byLevel[currentLevel];
+          if (roundIdx < ids.length - 1) {
+            roundIdx++;
+            setupOddRound();
+          } else {
+            stageIdx++;
+            roundIdx = 0;
+            if (stageIdx < 3) setupOddRound();
+            else setupSuspects();
+          }
+        }
+      });
+
+      document.getElementById('readPromptBtn').addEventListener('click', () => {
+        if (stageIdx < 3) {
+          speak(oddQuestion.textContent + ' ' + cards.map((c) => c.w).join(', '));
+        } else {
+          speak(stageContext.textContent);
+        }
+      });
+
+      hintBtn.addEventListener('click', () => {
+        if (locked) return;
+        if (stageIdx < 3) {
+          const ids = STAGES[stageIdx].byLevel[currentLevel];
+          const r = ODD_ROUNDS[ids[roundIdx]];
+          if (hintIdx === 0) {
+            setMsg('Ascolto tutte le parole, con calma.', 'hint');
+            speak(cards.map((c) => c.w).join(', '));
+            hintIdx++;
+          } else if (hintIdx === 1) {
+            const txt = r.kind === 'sem'
+              ? 'Pensa a questo gruppo: ' + r.cat + '.'
+              : r.kind === 'rhyme'
+                ? 'Ascolta come finiscono le parole.'
+                : 'Ascolta come iniziano le parole.';
+            setMsg(txt, 'hint');
+            speak(txt);
+            hintIdx++;
+          } else {
+            const left = cards.filter((c) => !c.odd && !c.dis && !c.gone);
+            if (left.length > 1) {
+              left[0].gone = true;
+              paintOddCards();
+              setMsg('Ho tolto una parola che c’entra con le altre.', 'hint');
+            } else {
+              setMsg('Ne sono rimaste poche: ora puoi scegliere tu.', 'hint');
+              hintBtn.disabled = true;
+            }
+          }
+        } else {
+          if (hintIdx === 0) {
+            const txt = 'Rileggi gli indizi uno alla volta. Il primo parla di una scaglia: chi ha le scaglie?';
+            setMsg(txt, 'hint');
+            speak(txt);
+            hintIdx++;
+          } else if (hintIdx === 1) {
+            suspectState.pino = 'no';
+            paintSuspects();
+            setMsg(SUSPECTS.reasons.pino, 'hint');
+            speak(SUSPECTS.reasons.pino);
+            hintIdx++;
+          } else {
+            suspectState.rio = 'no';
+            paintSuspects();
+            setMsg(SUSPECTS.reasons.rio, 'hint');
+            speak(SUSPECTS.reasons.rio);
+            hintBtn.disabled = true;
+          }
+        }
+      });
+
+      document.getElementById('changeLevelBtn').addEventListener('click', () => {
+        stopVoice();
+        gameScreen.classList.add('hidden');
+        levelScreen.classList.remove('hidden');
+      });
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        document.getElementById('victoryModal').classList.add('hidden');
+        startGame(currentLevel);
+      });
+
+      document.getElementById('victoryLevelsBtn').addEventListener('click', () => {
+        document.getElementById('victoryModal').classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        levelScreen.classList.remove('hidden');
+      });
+
+      // Impostazioni
+      const settingsModal = document.getElementById('settingsModal');
+      document.getElementById('settingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
+      settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
+
+      const bindToggle = (id, key) => {
+        document.getElementById(id).addEventListener('click', () => {
+          prefs[key] = !prefs[key];
+          if (key === 'audio' && !prefs.audio) stopVoice();
+          savePrefs();
+          applyPrefs();
+        });
+      };
+      bindToggle('toggleCalm', 'calmBg');
+      bindToggle('toggleLarge', 'largeText');
+      bindToggle('toggleAudio', 'audio');
+      bindToggle('toggleMotion', 'reducedMotion');
+
+      document.getElementById('fontSelect').addEventListener('change', (e) => {
+        prefs.font = e.target.value;
+        savePrefs();
+        applyPrefs();
+      });
+
+      document.getElementById('rateRange').addEventListener('input', (e) => {
+        prefs.voiceRate = parseFloat(e.target.value);
+        savePrefs();
+        applyPrefs();
+      });
+
+      applyPrefs();
+    })();
+  </script>
+</body>
+
+</html>
+

@@ -160,8 +160,8 @@
         background: var(--coral);
         color: #fff;
         text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
-        transform: translateY(-3px);
-        box-shadow: 0 7px 0 var(--ink);
+        transform: scale(1.04);
+        box-shadow: 0 5px 0 var(--ink);
     }
     .btn.big {
         min-height: 60px;
@@ -257,6 +257,12 @@
         z-index: 70;
         top: calc(16px + var(--sat));
         left: calc(76px + var(--sal));
+    }
+    .global-game-back {
+        position: absolute;
+        z-index: 70;
+        top: calc(16px + var(--sat));
+        left: calc(136px + var(--sal));
     }
     .global-music:not(.off) {
         animation: music-wave 2.6s ease-in-out infinite;
@@ -485,6 +491,7 @@
         margin-bottom: 10px;
     }
     .winhead h2 {
+        flex: 1;
         font-size: 1.4rem;
     }
     .winbody h3 {
@@ -920,6 +927,103 @@
     }
 
     /* impostazioni */
+    .card.win.settings-card {
+        max-width: 1040px;
+        max-height: none;
+        overflow: hidden;
+        padding: 16px 20px 18px;
+    }
+    .settings-card .winhead {
+        margin-bottom: 8px;
+    }
+    .settings {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 0.75fr;
+        gap: 12px;
+        align-items: start;
+    }
+    .settings-group {
+        min-width: 0;
+        padding: 10px 12px;
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.62);
+    }
+    .settings-group h3,
+    .settings-card .winbody h3 {
+        margin: 0 0 6px;
+    }
+    .settings-group .row {
+        flex-wrap: nowrap;
+        gap: 7px;
+        margin: 5px 0;
+        font-size: 0.86rem;
+    }
+    .settings-group .row .lab {
+        flex: 1 1 8em;
+        min-width: 0;
+    }
+    .settings-group .row input[type="range"] {
+        min-width: 52px;
+    }
+    .settings-group .row output {
+        flex-basis: 3em;
+    }
+    .settings-group .row select {
+        min-width: 0;
+        min-height: 38px;
+        padding: 0 7px;
+    }
+    .settings-group .btn {
+        min-height: 40px;
+        padding: 0.4em 0.8em;
+        font-size: 0.88rem;
+    }
+    .settings-wide,
+    .settings-save {
+        grid-column: 1 / -1;
+    }
+    .settings-save {
+        min-width: 220px;
+        justify-self: center;
+    }
+    .settings-card .levels {
+        flex-direction: row;
+    }
+    .settings-card .levels .btn {
+        flex: 1;
+        min-width: 0;
+    }
+    @media (max-width: 760px) {
+        .card.win.settings-card {
+            padding: 10px 12px 12px;
+        }
+        .settings {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .settings-group {
+            padding: 7px 8px;
+        }
+        .settings-group:nth-child(3) {
+            grid-column: 1 / -1;
+        }
+        .settings-group .row {
+            gap: 4px;
+            margin: 3px 0;
+            font-size: 0.76rem;
+        }
+        .settings-group .row input[type="range"] {
+            min-width: 40px;
+        }
+        .settings-group .row output {
+            flex-basis: 2.7em;
+        }
+        .settings-group .row.check input {
+            width: 22px;
+            height: 22px;
+        }
+    }
     .row {
         display: flex;
         align-items: center;
@@ -6200,7 +6304,7 @@
 
   // ---- Pila di finestre (modali) ----
   const stack = [];
-  let screens, hud, app, musicB;
+  let screens, hud, app, musicB, gameBackB;
   let fading = 0;
   UI.modalOpen = () => stack.length > 0 || fading > 0;
   UI.isOpen = (n) => stack.some((m) => m.name === n);
@@ -6587,7 +6691,7 @@
     const card = h(
       'div',
       { class: 'card win ' + (extraCls || ''), role: 'dialog', 'aria-label': title },
-      h('div', { class: 'winhead' }, h('h2', { text: title }), h('button', { class: 'btn round', 'aria-label': 'Chiudi', on: { click: closeFn } }, ico('close'))),
+      h('div', { class: 'winhead' }, h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: closeFn } }, ico('back')), h('h2', { text: title })),
       h('div', { class: 'winbody' }, body)
     );
     return h('div', { class: 'dim' }, card);
@@ -6677,25 +6781,27 @@
     sel.value = G().settings[key];
     return h('label', { class: 'row' }, h('span', { class: 'lab', text: label }), sel);
   };
-  UI.settings = () => {
+  UI.settings = (onSave) => {
     const pct = (v) => Math.round(v * 100) + '%';
+    const group = (title, items) => h('section', { class: 'settings-group' }, h('h3', { text: title }), items);
     const body = h('div', { class: 'settings' },
-      h('h3', { text: 'Suoni' }),
-      slider('Musica', 'music', 0, 1, 0.05, pct),
-      toggle('Disattiva la musica', 'musicMuted'),
-      slider('Voce', 'voice', 0, 1, 0.05, pct),
-      slider('Effetti', 'sfx', 0, 1, 0.05, pct),
-      slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×'),
-      h('button', { class: 'btn', on: { click: () => { L.Audio.init(); L.Audio.speak('Ciao! Così suona la mia voce.', 'tarta'); } } }, ico('speaker'), h('span', { text: 'Prova la voce' })),
-      L.Audio.supported ? null : h('p', { class: 'muted', text: 'Questo dispositivo non ha una voce italiana: i testi restano sempre scritti.' }),
-      h('h3', { text: 'Lettura' }),
-      toggle('Mostra i testi mentre la voce parla', 'subtitles'),
-      toggle('Leggi i testi ad alta voce da solo', 'autoRead'),
-      toggle('Ingrandisci la parola che viene letta', 'highlight'),
-      select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']]),
-      select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']]),
-      h('h3', { text: 'Gioco' }),
-      toggle('Mostra le frecce che indicano dove andare', 'guide')
+      group('Suoni', [
+        slider('Musica', 'music', 0, 1, 0.05, pct),
+        toggle('Disattiva la musica', 'musicMuted'),
+        slider('Voce', 'voice', 0, 1, 0.05, pct),
+        slider('Effetti', 'sfx', 0, 1, 0.05, pct),
+        slider('Velocità della voce', 'speed', 0.75, 2, 0.05, (v) => (v * 0.82).toFixed(2) + '×'),
+        h('button', { class: 'btn', on: { click: () => { L.Audio.init(); L.Audio.speak('Ciao! Così suona la mia voce.', 'tarta'); } } }, ico('speaker'), h('span', { text: 'Prova la voce' })),
+        L.Audio.supported ? null : h('p', { class: 'muted', text: 'Questo dispositivo non ha una voce italiana: i testi restano sempre scritti.' }),
+      ]),
+      group('Lettura', [
+        toggle('Mostra i testi mentre la voce parla', 'subtitles'),
+        toggle('Leggi i testi ad alta voce da solo', 'autoRead'),
+        toggle('Ingrandisci la parola che viene letta', 'highlight'),
+        select('Carattere', 'font', [['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['andika', 'Andika'], ['system', 'Del dispositivo']]),
+        select('Grandezza del testo', 'size', [['normal', 'Normale'], ['large', 'Grande']]),
+      ]),
+      group('Gioco', [toggle('Mostra le frecce che indicano dove andare', 'guide')])
     );
     if (G().state) {
       const row = h('div', { class: 'levels' });
@@ -6707,12 +6813,22 @@
         });
       };
       draw();
-      body.appendChild(h('h3', { text: 'Difficoltà' }));
-      body.appendChild(h('p', { class: 'muted', text: 'Puoi cambiarla quando vuoi, senza perdere i progressi.' }));
-      body.appendChild(row);
+      body.appendChild(h('section', { class: 'settings-group settings-wide' },
+        h('h3', { text: 'Difficoltà' }),
+        h('p', { class: 'muted', text: 'Puoi cambiarla quando vuoi, senza perdere i progressi.' }),
+        row
+      ));
     }
-    if (!L.store.persistent) body.appendChild(h('p', { class: 'muted', text: 'Attenzione: in questo browser i salvataggi non possono essere conservati dopo la chiusura.' }));
-    const el = windowCard('Impostazioni', body, () => UI.closeModal('settings'));
+    if (!L.store.persistent) body.appendChild(h('p', { class: 'muted settings-wide', text: 'Attenzione: in questo browser i salvataggi non possono essere conservati dopo la chiusura.' }));
+    if (onSave) {
+      body.appendChild(
+        h('button', { class: 'btn primary big settings-save', on: { click: () => { UI.closeModal('settings'); onSave(); } } },
+          ico('check'),
+          h('span', { text: 'Salva' })
+        )
+      );
+    }
+    const el = windowCard('Impostazioni', body, () => UI.closeModal('settings'), 'settings-card');
     UI.openModal('settings', el);
     focusFirst(el);
   };
@@ -6767,15 +6883,19 @@
     L.mode = 'title';
     app.classList.add('title');
     hud.style.display = 'none';
+    if (gameBackB) gameBackB.style.display = 'none';
     L.Audio.music('calm');
     const mk = (label, fn, cls) => h('button', { class: 'btn big ' + (cls || ''), on: { click: () => { L.Audio.init(); L.Audio.music('calm'); L.Audio.sfx('click'); fn(); } } }, h('span', { text: label }));
     const has = G().hasSave();
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox' },
-        h('h1', { text: L.T.title }),
+        h('div', { class: 'title-head' },
+          h('a', { class: 'btn round title-back', href: '/', title: L.T.back, 'aria-label': 'Torna alla pagina principale' }, ico('back')),
+          h('h1', { text: L.T.title })
+        ),
         h('p', { class: 'sub', text: L.T.subtitle }),
         h('div', { class: 'menu' },
-          has ? mk(L.T.cont, () => UI.continueGame(), 'primary') : null,
+          has ? mk(L.T.cont, () => UI.continueGame(), 'primary title-continue') : null,
           mk(L.T.newGame, () => (has ? UI.confirmRestart() : UI.askAge()), has ? '' : 'primary'),
           mk(L.T.settings, () => UI.settings()),
           mk('Informazioni', () => UI.about())
@@ -6786,8 +6906,73 @@
     focusFirst(el);
   };
 
+  UI.askRole = () => {
+    UI.closeAll();
+    dlg = null;
+    dq.length = 0;
+    L.Audio.stopVoice();
+    L.mode = 'title';
+    app.classList.add('title');
+    hud.style.display = 'none';
+    if (gameBackB) gameBackB.style.display = 'none';
+    L.Audio.music('calm');
+    const parentSvg =
+      '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+      '<path d="M42 41c-4 6-5 11-8 15M48 42c-2 6-2 11-4 16M55 42c2 6 0 12 2 17M61 40c4 6 3 11 7 15" fill="none" stroke="#e85d5d" stroke-width="7" stroke-linecap="round"/>' +
+      '<ellipse cx="52" cy="31" rx="15" ry="14" fill="#e85d5d"/>' +
+      '<circle cx="47" cy="30" r="3.4" fill="#fff"/><circle cx="57" cy="30" r="3.4" fill="#fff"/>' +
+      '<circle cx="47.5" cy="30.5" r="1.7" fill="#27394a"/><circle cx="57.5" cy="30.5" r="1.7" fill="#27394a"/>' +
+      '<path d="M47 37q5 3.5 10 0" fill="none" stroke="#8f4937" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M18 50c-5 6-5 12-8 16M24 51c-2 7-2 13-4 18M31 51c2 7 0 13 2 19M37 49c5 6 4 12 9 16" fill="none" stroke="#3979c7" stroke-width="8" stroke-linecap="round"/>' +
+      '<ellipse cx="28" cy="39" rx="16" ry="15" fill="#3979c7"/>' +
+      '<circle cx="22.5" cy="38" r="3.7" fill="#fff"/><circle cx="33.5" cy="38" r="3.7" fill="#fff"/>' +
+      '<circle cx="23" cy="38.5" r="1.9" fill="#27394a"/><circle cx="34" cy="38.5" r="1.9" fill="#27394a"/>' +
+      '<path d="M22.5 46q5.5 4 11 0" fill="none" stroke="#1f4f8d" stroke-width="2.3" stroke-linecap="round"/>' +
+      '</svg>';
+    const childSvg =
+      '<svg class="face" viewBox="0 0 80 80" aria-hidden="true">' +
+      '<path d="M28 49c-6 6-5 12-10 16M34 51c-3 6-2 12-5 17M40 52v17M46 51c3 6 2 12 5 17M52 49c6 6 5 12 10 16" fill="none" stroke="#ee8a68" stroke-width="7" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="37" rx="18" ry="17" fill="#ee8a68"/>' +
+      '<ellipse cx="29" cy="43" rx="3.5" ry="2" fill="#f7b19a"/><ellipse cx="51" cy="43" rx="3.5" ry="2" fill="#f7b19a"/>' +
+      '<circle cx="33.5" cy="36" r="4.7" fill="#fff"/><circle cx="46.5" cy="36" r="4.7" fill="#fff"/>' +
+      '<circle cx="34" cy="36.5" r="2.4" fill="#27394a"/><circle cx="47" cy="36.5" r="2.4" fill="#27394a"/>' +
+      '<circle cx="33.2" cy="35.5" r="0.9" fill="#fff"/><circle cx="46.2" cy="35.5" r="0.9" fill="#fff"/>' +
+      '<path d="M35 45q5 4 10 0" fill="none" stroke="#8f4937" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+    const mkCard = (role, label, desc, svg, fn) =>
+      h('button', {
+        class: 'role-card role-' + role,
+        type: 'button',
+        'aria-label': label + ': ' + desc,
+        on: { click: () => { L.Audio.init(); L.Audio.music('calm'); L.Audio.sfx('click'); fn(); } },
+      },
+        h('div', { class: 'role-avatar ' + role }, h('span', { html: svg })),
+        h('div', { class: 'role-card-copy' }, h('strong', { text: label }), h('span', { class: 'role-desc', text: desc }))
+      );
+    const el = h('div', { class: 'titlescreen' },
+      h('div', { class: 'titlebox wide' },
+        h('div', { class: 'title-head' },
+          h('a', { class: 'btn round title-back', href: '/', title: L.T.back, 'aria-label': 'Torna alla pagina principale' }, ico('back')),
+          h('h1', { text: L.T.title })
+        ),
+        h('p', { class: 'sub', text: 'Chi sta usando il gioco?' }),
+        h('div', { class: 'role-grid' },
+          mkCard('parent', 'Genitori', 'Apri le impostazioni', parentSvg, () => UI.settings(() => UI.askAge(true))),
+          mkCard('child', 'Bambino/a', 'Entra subito nel gioco', childSvg, () => {
+            UI.closeModal('role');
+            if (G().hasSave()) UI.continueGame();
+            else UI.askAge();
+          })
+        )
+      )
+    );
+    UI.openModal('role', el, { closable: false });
+    focusFirst(el);
+  };
+
   UI.continueGame = () => {
     if (!G().load()) return UI.askAge();
+    UI.closeModal('role');
     UI.closeModal('title');
     UI.start(false);
   };
@@ -6797,15 +6982,24 @@
     focusFirst(el);
   };
 
-  UI.askAge = () => {
+  UI.askAge = (startAfterChoice) => {
+    UI.closeModal('role');
     UI.closeModal('title');
     const opt = (key) =>
-      h('button', { class: 'btn choice big', on: { click: () => { L.Audio.sfx('click'); UI.askDifficulty(key); } } }, h('strong', { text: L.AGES[key].label }));
+      h('button', { class: 'btn choice big', on: { click: () => {
+        L.Audio.sfx('click');
+        if (!startAfterChoice) return UI.askDifficulty(key);
+        G().newGame(key, L.AGES[key].level);
+        UI.closeModal('age');
+        UI.start(true);
+      } } }, h('strong', { text: L.AGES[key].label }));
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox' },
-        h('h1', { class: 'q', text: L.T.ageQ }),
-        h('div', { class: 'choices' }, opt('a67'), opt('a810')),
-        h('button', { class: 'btn', on: { click: () => { UI.closeModal('age'); UI.toTitle(); } } }, ico('back'), h('span', { text: L.T.back }))
+        h('div', { class: 'title-head' },
+          h('button', { class: 'btn round title-back', 'aria-label': 'Torna indietro', on: { click: () => { UI.closeModal('age'); UI.askRole(); } } }, ico('back')),
+          h('h1', { class: 'q', text: L.T.ageQ })
+        ),
+        h('div', { class: 'choices' }, opt('a67'), opt('a810'))
       )
     );
     UI.openModal('age', el, { closable: false });
@@ -6821,10 +7015,12 @@
     };
     const el = h('div', { class: 'titlescreen' },
       h('div', { class: 'titlebox wide' },
-        h('h1', { class: 'q', text: L.T.diffQ }),
+        h('div', { class: 'title-head' },
+          h('button', { class: 'btn round title-back', 'aria-label': 'Torna indietro', on: { click: () => { UI.closeModal('diff'); UI.askAge(); } } }, ico('back')),
+          h('h1', { class: 'q', text: L.T.diffQ })
+        ),
         h('p', { class: 'sub', text: L.T.diffNote }),
-        h('div', { class: 'choices col' }, L.LEVELS.map(card)),
-        h('button', { class: 'btn', on: { click: () => { UI.closeModal('diff'); UI.askAge(); } } }, ico('back'), h('span', { text: L.T.back }))
+        h('div', { class: 'choices col' }, L.LEVELS.map(card))
       )
     );
     UI.openModal('diff', el, { closable: false });
@@ -6835,6 +7031,7 @@
     L.mode = 'game';
     app.classList.remove('title');
     hud.style.display = '';
+    if (gameBackB) gameBackB.style.display = '';
     G().applySettings();
     buildHud();
     const s = G().state;
@@ -6851,7 +7048,14 @@
     screens = L.$('#screens');
     hud = L.$('#hud');
     musicB = h('button', { class: 'btn round global-music', on: { click: toggleMusic } });
-    app.appendChild(musicB);
+    gameBackB = h('button', {
+      class: 'btn round global-game-back',
+      'aria-label': 'Torna indietro',
+      title: 'Torna indietro',
+      on: { click: () => { G().save(); UI.askRole(); } },
+    }, ico('back'));
+    gameBackB.style.display = 'none';
+    app.append(musicB, gameBackB);
     refreshMusicButton();
   };
 })();
@@ -6974,7 +7178,12 @@
     const instr = h('p', { class: 'pz-instr', text: def.instruction });
     const readBtn = h('button', { class: 'btn round', 'aria-label': 'Ascolta le istruzioni', on: { click: () => sp(def.context + ' ' + def.instruction, def.speaker) } }, ico('speaker'));
     const card = h('div', { class: 'card pz', role: 'dialog', 'aria-label': def.title },
-      h('div', { class: 'pz-head' }, h('img', { class: 'portrait', src: L.Icons.portrait(def.speaker), alt: '' }), h('h2', { text: def.title }), readBtn),
+      h('div', { class: 'pz-head' },
+        h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: () => { stopRead(); L.Audio.stopVoice(); L.UI.closeModal('puzzle'); } } }, ico('back')),
+        h('img', { class: 'portrait', src: L.Icons.portrait(def.speaker), alt: '' }),
+        h('h2', { text: def.title }),
+        readBtn
+      ),
       intro, instr, content, msgEl, foot);
     const el = h('div', { class: 'dim' }, card);
     L.UI.openModal('puzzle', el, { onClose: () => { stopRead(); L.Audio.stopVoice(); } });
@@ -7603,7 +7812,7 @@
   WS.open = () => {
     const body = h('div', { class: 'ws' });
     const card = h('div', { class: 'card win ws-card', role: 'dialog', 'aria-label': 'Officina' },
-      h('div', { class: 'winhead' }, h('h2', { text: 'Officina' }), h('button', { class: 'btn round', 'aria-label': 'Esci', on: { click: () => close() } }, ico('close'))),
+      h('div', { class: 'winhead' }, h('button', { class: 'btn round', 'aria-label': 'Torna indietro', on: { click: () => close() } }, ico('back')), h('h2', { text: 'Officina' })),
       h('div', { class: 'winbody' }, body));
     const el = h('div', { class: 'dim' }, card);
     let timers = [];
@@ -7810,7 +8019,7 @@
     L.Input.init(L.$('#stage'));
     L.World.init();
     L.Game.applySettings();
-    L.UI.toTitle();
+    L.UI.askRole();
 
     let last = performance.now();
     let lastDraw = 0;

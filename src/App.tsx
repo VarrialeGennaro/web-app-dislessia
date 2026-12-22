@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-    Accessibility,
     ArrowRight,
     /* ArrowUpRight, */
     BookOpen,
@@ -441,7 +440,12 @@ function App() {
                 >
                     <div className="accessibility-heading">
                         <div className="accessibility-icon">
-                            <Accessibility size={22} />
+                            <BookOpen size={23} strokeWidth={2.4} />
+                            <Sparkles
+                                className="accessibility-icon-sparkle"
+                                size={12}
+                                strokeWidth={2.6}
+                            />
                         </div>
                         <div>
                             <p className="section-kicker">

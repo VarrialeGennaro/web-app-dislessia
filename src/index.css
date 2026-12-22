@@ -443,6 +443,7 @@ a {
   gap: 14px;
 }
 .accessibility-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 45px;
@@ -450,6 +451,15 @@ a {
   border-radius: 14px;
   background: #e5f2ed;
   color: var(--green);
+}
+.accessibility-icon-sparkle {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fff7df;
+  color: #bc760f;
 }
 .accessibility-heading h2 {
   margin: 0;
